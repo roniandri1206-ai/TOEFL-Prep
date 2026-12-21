@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOEFL Prep</title>
+<meta name="claude:search" content="Aplikasi belajar TOEFL format ITP/PBT dengan materi 25 topik grammar, latihan Listening berbasis suara dengan label tipe soal, Structure, Written Expression, Reading dengan strategi, kosakata harian bertema, idiom, akar kata, flashcard, tes harian adaptif, simulasi ujian bertimer, dan analisis kelemahan. Tampilan seperti lembar jawaban dengan bulatan A-D.">
+<style>
+/* VOICE: tenang, fokus, seperti ruang ujian yang ramah
+   IDEA: lembar jawaban ujian (LJK) — bulatan A B C D yang dihitamkan pensil
+   PICTURE: soal itu sendiri dengan baris bulatan jawaban, besar di layar
+   COLOUR & TYPE: teal tua dominan, mint pucat pendukung, koral aksen; Figtree + Newsreader untuk bacaan
+   LAYOUT: header ringkas, tab bergulir, satu kolom kartu */
+:root{color-scheme:light dark;--bg:light-dark(#fbfdfc,#0b1716);--card:light-dark(#fff,#122220);--ink:light-dark(#11211f,#e6f2ef);--mute:light-dark(#5b6d6a,#9bb3ae);--line:light-dark(#d6e4e0,#24403c);--teal:light-dark(#0b5d57,#2fb3a6);--mint:light-dark(#dff3ee,#163632);--coral:#ff5a4e;--ok:light-dark(#0f7a43,#4fd18b);--bad:light-dark(#c0322a,#ff7b72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(4vw,16px)}
+.small{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--teal);color:#fff;padding:18px 0 0}
+header .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header h1{font-size:26px;font-weight:800}
+.streak{background:rgba(255,255,255,.15);border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:14px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;background:none;border:0;color:rgba(255,255,255,.75);padding:12px 12px;border-bottom:3px solid transparent;font-weight:600;min-height:44px}
+nav button.on{color:#fff;border-color:var(--coral)}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top"><h1>TOEFL Prep</h1><span class="streak" id="streak">🔥 0 hari</span></div>
+    <nav id="nav">
+      <button data-v="home" class="on">Beranda</button>
+      <button data-v="materi">Materi</button>
+      <button data-v="grammar">Materi Grammar</button>
+      <button data-v="listening">Listening</button>
+      <button data-v="structure">Structure</button>
+      <button data-v="written">Written Expr.</button>
+      <button data-v="reading">Reading</button>
+      <button data-v="vocab">Vocab</button>
+      <button data-v="parts">Akar Kata</button>
+      <button data-v="flash">Flashcard</button>
+      <button data-v="daily">Tes Harian</button>
+      <button data-v="mt">Model Test</button>
+      <button data-v="sim">Simulasi</button>
+      <button data-v="stats">Analisis</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding:24px 0 80px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:104px}
+.tile b{font-size:17px}.tile:hover{border-color:var(--teal)}
+.tile .n{font-size:30px;font-weight:800;color:var(--teal);line-height:1}
+.hero{background:var(--mint);border-radius:20px;padding:24px;margin-bottom:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.hero h2{font-size:clamp(26px,5vw,38px)}
+.bubbles{display:flex;gap:8px}
+.bubbles i{width:34px;height:34px;border-radius:50%;border:2px solid var(--teal);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--teal);font-size:14px}
+.bubbles i.f{background:var(--teal);color:var(--mint)}
+@media(max-width:600px){.hero{grid-template-columns:1fr}}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:700;min-height:44px}
+.btn.alt{background:var(--mint);color:var(--teal)}
+.btn.c{background:var(--coral)}
+.btn.sm{padding:8px 14px;min-height:40px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sec-h h2{font-size:clamp(26px,5vw,34px)}
+.h3{font-size:20px;margin:22px 0 12px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--mint);color:var(--teal);white-space:nowrap}
+.bar{height:8px;background:var(--mint);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.bar.lo i{background:var(--coral)}
+.seg{display:flex;background:var(--mint);border-radius:12px;padding:4px;gap:4px;margin-bottom:14px;overflow-x:auto}
+.seg button{flex:1 0 auto;border:0;background:none;padding:10px 12px;border-radius:9px;font-weight:600;min-height:44px;color:var(--teal);white-space:nowrap}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+</style>
+<main class="wrap">
+
+<section class="view on" id="v-home">
+  <div class="hero">
+    <div>
+      <h2>Latihan TOEFL ITP setiap hari</h2>
+      <p class="small" style="font-size:15px">Format soal mengikuti TOEFL ITP/PBT. Silabus disusun dari analisis 6 buku persiapan TOEFL; semua soal dan bacaan adalah latihan orisinal dengan pola yang sama seperti ujian resmi.</p>
+    </div>
+    <div class="bubbles" aria-hidden="true"><i>A</i><i class="f">B</i><i>C</i><i>D</i></div>
+  </div>
+  <div class="grid" id="stats"></div>
+  <h3 class="h3">Rekomendasi hari ini</h3>
+  <div id="reco"></div>
+  <h3 class="h3">Semua modul</h3>
+  <div class="grid" id="menu"></div>
+</section>
+
+<style>
+details.topic{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+details.topic>summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;min-height:56px}
+details.topic>summary::-webkit-details-marker{display:none}
+details.topic .no{font-weight:800;color:var(--teal)}
+details.topic .in{padding:0 16px 16px}
+.pat{font-family:ui-monospace,Menlo,monospace;background:var(--mint);border-radius:10px;padding:8px 12px;font-size:14px;overflow-wrap:anywhere}
+.ex{display:grid;gap:6px;margin:10px 0}
+.ex div{padding:8px 12px;border-radius:10px;font-size:15px}
+.ex .y{border-left:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 8%,transparent)}
+.ex .n2{border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent)}
+.mini{width:70px}
+</style>
+<style>
+.tb{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.tb th,.tb td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tb th{font-size:13px;color:var(--mute);font-weight:600}
+.tb .r{text-align:right;white-space:nowrap}
+.dlg{background:var(--mint);border-radius:12px;padding:12px 14px;margin:8px 0 10px;font-size:15px}
+.dlg sub{font-size:11px;color:var(--teal);font-weight:800}
+.calc{border-left:4px solid var(--teal);padding:8px 12px;margin:10px 0;background:var(--card)}
+.psg{font-family:Georgia,'Times New Roman',serif;font-size:17px;background:var(--mint);border-radius:12px;padding:14px 16px;margin:8px 0}
+.chap h3{font-size:19px;margin-bottom:8px}
+.chap ul,.chap ol{padding-left:20px;margin:8px 0}.chap li{margin:4px 0}
+.wex{margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+.wex summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:32px}
+</style>
+<section class="view" id="v-materi">
+  <div class="sec-h"><h2>Materi pembelajaran</h2><span class="small">Teori, strategi, contoh soal, dan pembahasan</span></div>
+  <div class="grid" id="chapList"></div>
+  <div class="card small" style="margin-top:14px">Urutan belajar yang disarankan: baca Bab 1, kerjakan Model Test 1 sebagai pretest, lalu pelajari bab dan topik grammar yang skornya paling rendah.</div>
+</section>
+
+<section class="view chap" id="v-chap"><div id="chapBody"></div></section>
+
+<section class="view" id="v-mt">
+  <div class="sec-h"><h2>Model Test</h2><span class="small">Format TOEFL ITP lengkap · 140 soal · dengan pembahasan</span></div>
+  <div id="mtList"></div>
+  <div class="card small">Setiap model test berjalan per section seperti ujian resmi: <b>Section 1 Listening</b> (50 soal, audio hanya sekali), lalu <b>Section 2 Structure &amp; Written Expression</b> (40 soal, 25 menit), lalu <b>Section 3 Reading</b> (50 soal, 55 menit). Anda tidak bisa kembali ke section sebelumnya. Pembahasan lengkap, termasuk transkrip audio, muncul setelah tes selesai.</div>
+</section>
+
+<section class="view" id="v-grammar">
+  <div class="sec-h"><h2>Materi Grammar</h2><span class="small">25 topik yang paling sering diuji di Structure &amp; Written Expression</span></div>
+  <div id="topicList"></div>
+</section>
+
+<section class="view" id="v-listening">
+  <div class="sec-h"><h2>Listening Comprehension</h2><span class="small">Audio dibacakan oleh suara bahasa Inggris di perangkat Anda</span></div>
+  <div class="grid">
+    <button class="tile" data-run="LA"><b>Part A · Short Conversations</b><span class="small">20 dialog pendek dengan 8 tipe soal</span></button>
+    <button class="tile" data-run="LB"><b>Part B · Longer Conversation</b><span class="small">1 percakapan panjang, 4 soal</span></button>
+    <button class="tile" data-run="LC"><b>Part C · Talks</b><span class="small">1 ceramah akademik, 4 soal</span></button>
+    <button class="tile" data-run="IQ"><b>Kuis idiom</b><span class="small">30 idiom yang sering muncul di Part A</span></button>
+  </div>
+  <h3 class="h3">8 tipe soal Part A</h3>
+  <div class="card"><div class="grid" id="ltypeList" style="gap:8px"></div></div>
+  <h3 class="h3">Idiom listening</h3>
+  <div id="idiomList"></div>
+</section>
+
+<section class="view" id="v-structure">
+  <div class="sec-h"><h2>Structure</h2><span class="small">Sentence completion · 30 soal</span></div>
+  <div class="card"><p style="margin-top:0"><b>Petunjuk:</b> Pilih kata atau frasa yang paling tepat untuk melengkapi kalimat. Di ujian resmi ada 15 soal seperti ini.</p><div class="row"><button class="btn" data-run="S">Latihan semua soal</button><button class="btn alt" data-v="grammar">Pelajari materi dulu</button></div></div>
+  <div class="card small"><b>Langkah cepat:</b> (1) Cari subjek dan verba utama. Jika salah satunya hilang, itulah yang harus diisi. (2) Jika keduanya ada, cek penghubung: perlu konjungsi atau klausa relatif? (3) Kata negatif di awal kalimat berarti inversi.</div>
+</section>
+
+<section class="view" id="v-written">
+  <div class="sec-h"><h2>Written Expression</h2><span class="small">Error identification · 45 soal</span></div>
+  <div class="card"><p style="margin-top:0"><b>Petunjuk:</b> Setiap kalimat punya empat bagian bergaris bawah (A–D). Pilih bagian yang <b>salah</b>. Di ujian resmi ada 25 soal seperti ini.</p><div class="row"><button class="btn" data-run="W">Latihan semua soal</button><button class="btn alt" data-v="grammar">Pelajari materi dulu</button></div></div>
+  <div class="card small"><b>Urutan cek:</b> agreement subjek–verba → bentuk verba (tense, pasif, setelah modal) → bentuk kata (adj/adv) → tunggal/jamak → pronoun → preposisi → paralelisme → kata berlebihan.</div>
+</section>
+
+<section class="view" id="v-reading">
+  <div class="sec-h"><h2>Reading Comprehension</h2><span class="small">4 bacaan akademik · 25 soal</span></div>
+  <div class="grid" id="readList"></div>
+  <h3 class="h3">Strategi per tipe soal</h3>
+  <div id="skillList"></div>
+</section>
+
+<section class="view" id="v-vocab">
+  <div class="sec-h"><h2>Kosakata</h2><span class="small" id="vcount"></span></div>
+  <div class="seg" id="vSeg"></div>
+  <div id="vlist"></div>
+  <div class="row"><button class="btn" id="vToFlash">Hafalkan dengan flashcard</button><button class="btn alt" data-run="VQ">Kuis sinonim</button></div>
+</section>
+
+<section class="view" id="v-parts">
+  <div class="sec-h"><h2>Akar kata, prefix &amp; suffix</h2><span class="small">Tebak arti kata baru dari bagiannya</span></div>
+  <div class="card"><p style="margin-top:0">Contoh: <b>in-</b> (tidak) + <b>vis</b> (lihat) + <b>-ible</b> (dapat) = <i>invisible</i>, tidak dapat dilihat. Teknik ini membantu soal vocabulary di Reading.</p><button class="btn" data-run="PQ">Kuis akar kata</button></div>
+  <div id="plist"></div>
+</section>
+
+<style>
+.fc{perspective:1200px;height:300px;margin-bottom:16px}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;border:1px solid var(--line)}
+.fc-f.front{background:var(--teal);color:#fff}
+.fc-f.back{background:var(--card);transform:rotateY(180deg)}
+.fc-f .w{font-size:clamp(28px,8vw,46px);font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+</style>
+<section class="view" id="v-flash">
+  <div class="sec-h"><h2>Flashcard</h2><span class="small" id="fcCount"></span></div>
+  <div class="seg" id="fcSeg"><button data-d="today" class="on">Vocab hari ini</button><button data-d="weak">Belum hafal</button><button data-d="all">Semua vocab</button><button data-d="idiom">Idiom</button><button data-d="parts">Akar kata</button></div>
+  <div class="fc" id="fc"><div class="fc-in"><div class="fc-f front"></div><div class="fc-f back"></div></div></div>
+  <div class="row" style="justify-content:center">
+    <button class="btn alt" id="fcSay">🔊 Dengar</button>
+    <button class="btn c" id="fcNo">Belum hafal</button>
+    <button class="btn" id="fcYes">Sudah hafal</button>
+  </div>
+  <p class="small" style="text-align:center">Ketuk kartu untuk membalik. Kartu yang belum hafal akan muncul lagi beberapa kartu kemudian.</p>
+</section>
+
+<section class="view" id="v-daily">
+  <div class="sec-h"><h2>Tes harian</h2><span class="small" id="ddate"></span></div>
+  <div class="card"><p style="margin-top:0">15 soal yang berganti setiap hari: 4 vocabulary, 1 idiom, 1 akar kata, 4 structure, dan 5 written expression. Soal grammar <b>diutamakan dari topik terlemah Anda</b>. Selesaikan setiap hari untuk menjaga streak.</p><button class="btn" id="dStart">Mulai tes hari ini</button></div>
+  <div class="card"><h3 style="font-size:18px;margin-bottom:10px">Riwayat 7 tes terakhir</h3><div id="dHist"></div></div>
+</section>
+
+<section class="view" id="v-sim">
+  <div class="sec-h"><h2>Simulasi TOEFL ITP</h2><span class="small">Mode ujian · pembahasan muncul setelah selesai</span></div>
+  <div class="card">
+    <p style="margin-top:0">Urutan sama dengan ujian resmi: <b>Section 1 Listening</b> (28 soal, audio diputar sekali) → <b>Section 2 Structure &amp; Written Expression</b> (15 + 25 soal acak, persis komposisi resmi) → <b>Section 3 Reading</b> (4 bacaan, 25 soal). Waktu total 75 menit.</p>
+    <p class="small">Ujian resmi berisi 140 soal (50 + 40 + 50) selama ±115 menit. Skor di sini adalah estimasi skala ITP 310–677 dari persentase benar per section.</p>
+    <button class="btn c" id="simStart">Mulai simulasi</button>
+  </div>
+  <div class="card"><h3 style="font-size:18px;margin-bottom:10px">Riwayat simulasi</h3><div id="simHist"></div></div>
+</section>
+
+<style>
+.st-row{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.st-row b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+<section class="view" id="v-stats">
+  <div class="sec-h"><h2>Analisis kelemahan</h2><span class="small">Akurasi dari semua latihan, tes harian, dan simulasi</span></div>
+  <div class="card"><h3 style="font-size:18px">Topik grammar</h3><p class="small">Diurutkan dari yang terlemah. Ketuk nama topik untuk latihan.</p><div id="stG"></div></div>
+  <div class="card"><h3 style="font-size:18px;margin-bottom:6px">Tipe soal Listening</h3><div id="stL"></div></div>
+  <div class="card"><h3 style="font-size:18px;margin-bottom:6px">Skill Reading</h3><div id="stR"></div></div>
+  <button class="btn alt" id="resetStats">Hapus data analisis</button>
+</section>
+
+<style>
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.timer{font-weight:800;font-variant-numeric:tabular-nums;background:var(--coral);color:#fff;padding:4px 12px;border-radius:99px;white-space:nowrap}
+.passage{font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.6;max-height:42vh;overflow:auto;background:var(--mint);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.passage p{margin:0 0 12px}
+.prompt{font-size:18px;font-weight:600;margin:6px 0 16px}
+.prompt u{text-decoration-thickness:2px;text-underline-offset:4px}
+.prompt sub{font-size:11px;color:var(--teal);font-weight:800;margin-left:2px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;min-height:52px}
+.opt .b{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--teal);display:grid;place-items:center;font-weight:800;color:var(--teal)}
+.opt.sel .b{background:var(--teal);color:#fff}
+.opt.ok{border-color:var(--ok)}.opt.ok .b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad)}.opt.no .b{background:var(--bad);border-color:var(--bad);color:#fff}
+.exp{background:var(--mint);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:15px}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}
+.dots button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:11px;padding:0}
+.dots button.a{background:var(--teal);color:#fff;border-color:var(--teal)}
+.dots button.cur{outline:2px solid var(--coral)}
+.audio{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tr{font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.score{font-size:clamp(48px,12vw,72px);font-weight:800;color:var(--teal);line-height:1}
+.hist{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hist b{font-variant-numeric:tabular-nums}
+</style>
+<section class="view" id="v-quiz">
+  <div class="qhead"><h2 id="qTitle" style="font-size:22px"></h2><span id="qTimer"></span></div>
+  <div class="bar" style="margin-bottom:14px"><i id="qBar" style="width:0"></i></div>
+  <div id="qBody"></div>
+  <div class="row" style="justify-content:space-between;margin-top:10px">
+    <button class="btn alt" id="qPrev">‹ Sebelumnya</button>
+    <button class="btn" id="qNext">Berikutnya ›</button>
+  </div>
+  <div class="dots" id="qDots"></div>
+  <div class="row"><button class="btn c" id="qFinish">Selesai &amp; lihat skor</button><button class="btn alt" id="qQuit">Keluar</button></div>
+</section>
+
+<section class="view" id="v-result"><div id="rBody"></div></section>
+</main>
+
+<script>/* TOEFL Prep v2 — konten orisinal. Kerangka topik disusun dari analisis buku referensi; semua soal, bacaan, definisi dan contoh ditulis baru. */
+var D = window.D = {};
+
+/* ---------- 25 topik grammar ---------- */
+D.topics = [
+ ["t1","Kalimat lengkap (S + V)","S + V (+ O/C)","Setiap klausa wajib punya subjek dan verba utama. Di Structure, jawaban yang benar sering hanya mengisi subjek atau verba yang hilang.","The first bridge <b>was built</b> in 1820.","The first bridge built in 1820. (tidak ada verba utama)"],
+ ["t2","Subject–verb agreement","S tunggal + V-s / S jamak + V","Verba mengikuti subjek inti, bukan kata terdekat. <i>Each, every, the number of</i> → tunggal; <i>a number of</i> → jamak.","The list of names <b>is</b> long.","The list of names <b>are</b> long."],
+ ["t3","Tenses & penanda waktu","since/for → present perfect; in 1990/ago → past","Penanda waktu menentukan tense: <i>since, for, so far</i> → present perfect; tahun lampau atau <i>ago</i> → simple past.","Prices <b>have risen</b> since 2020.","Prices <b>rise</b> since 2020."],
+ ["t4","Passive voice","be + V3 (+ by ...)","Jika subjek menerima tindakan, gunakan <i>be + past participle</i>.","The data <b>were collected</b> by students.","The data <b>collected</b> by students yesterday. (bila maksudnya pasif)"],
+ ["t5","Gerund vs infinitive","enjoy/finish/avoid + V-ing; want/plan/able + to V","Beberapa verba hanya diikuti V-ing, sebagian hanya <i>to + V</i>. Setelah preposisi selalu V-ing.","She avoided <b>making</b> mistakes.","She avoided <b>to make</b> mistakes."],
+ ["t6","Modal + bentuk dasar","can/must/should/will + V1","Setelah modal selalu verba bentuk dasar, tanpa <i>to</i>, tanpa -s, tanpa -ed.","Birds can <b>fly</b>.","Birds can <b>flies</b>."],
+ ["t7","Conditionals","If + past, would + V1 / If + had V3, would have V3","Tipe 1: kemungkinan nyata. Tipe 2: tidak nyata sekarang. Tipe 3: tidak nyata di masa lalu.","If it had rained, the crops <b>would have grown</b>.","If it had rained, the crops <b>would grow</b>."],
+ ["t8","Subjunctive","recommend/insist/demand/important that + S + V1","Setelah verba atau ungkapan keharusan + <i>that</i>, verba memakai bentuk dasar untuk semua subjek.","It is vital that he <b>be</b> on time.","It is vital that he <b>is</b> on time."],
+ ["t9","Adjective clause","who (orang) / which (benda) / whose (milik) / that","Pronoun relatif harus sesuai jenis kata benda dan fungsinya (subjek → who, objek → whom, milik → whose).","The man <b>who</b> called is my teacher.","The man <b>which</b> called is my teacher."],
+ ["t10","Reduced clause (V-ing / V3)","V-ing = aktif, V3 = pasif","Klausa bisa dipendekkan menjadi V-ing (subjek melakukan) atau V3 (subjek dikenai). Subjek kalimat utama harus logis.","<b>Built</b> in 1889, the tower is still popular.","<b>Building</b> in 1889, the tower is still popular."],
+ ["t11","Noun clause","what/that/whether/how + S + V","Klausa nomina berfungsi sebagai subjek/objek dan memakai urutan pernyataan (S + V), bukan urutan tanya.","I don't know <b>what he wants</b>.","I don't know <b>what does he want</b>."],
+ ["t12","Adverb clause & penghubung","although/because + klausa; despite/because of + frasa benda","Konjungsi diikuti klausa lengkap; preposisi diikuti frasa benda. <i>Although</i> tidak dipasangkan dengan <i>but</i>.","<b>Although</b> it rained, we went out.","<b>Despite</b> it rained, we went out."],
+ ["t13","Inversi","Rarely/Never/Only after/Not only/So + adj + AUX + S","Kata negatif atau terbatas di awal kalimat membuat auxiliary pindah ke depan subjek.","Never <b>have I seen</b> such a storm.","Never <b>I have seen</b> such a storm."],
+ ["t14","Comparative & superlative","-er/more ... than; the -est/most","Dua hal → comparative; tiga atau lebih → superlative. Jangan menggabungkan <i>more</i> dengan -er.","It is <b>faster</b> than a train.","It is <b>more faster</b> than a train."],
+ ["t15","Parallel structure","A, B, and C dalam bentuk sama","Unsur yang disejajarkan dengan <i>and, or, but</i> harus berbentuk sama (semua noun, semua V-ing, dll).","She likes reading, swimming, and <b>cooking</b>.","She likes reading, swimming, and <b>to cook</b>."],
+ ["t16","Paired conjunctions","both…and / either…or / neither…nor / not only…but also","Pasangan konjungsi tidak boleh ditukar: <i>neither</i> selalu dengan <i>nor</i>.","<b>Neither</b> Ali <b>nor</b> Budi came.","<b>Neither</b> Ali <b>or</b> Budi came."],
+ ["t17","Word form (adj/adv/noun)","adj + noun; adv + verb/adj","Kata sifat menerangkan benda; kata keterangan (-ly) menerangkan verba, adjektiva, atau adverbia lain.","He speaks <b>clearly</b>.","He speaks <b>clear</b>."],
+ ["t18","Countable, uncountable & kuantitas","many/number + jamak; much/amount + tak terhitung","Benda yang dapat dihitung memakai <i>many, few, number</i>; yang tidak dapat dihitung memakai <i>much, little, amount</i>.","A large <b>number</b> of tourists came.","A large <b>amount</b> of tourists came."],
+ ["t19","Artikel","a (bunyi konsonan) / an (bunyi vokal) / the (spesifik/unik)","<i>An</i> dipakai sebelum bunyi vokal; <i>the</i> untuk sesuatu yang unik atau sudah jelas.","She is <b>an</b> engineer.","She is <b>a</b> engineer."],
+ ["t20","Pronoun","bentuk subjek/objek/milik sesuai fungsi dan jumlah","Pronoun harus cocok dengan kata yang dirujuk (tunggal/jamak) dan fungsinya dalam kalimat.","The company raised <b>its</b> prices.","The company raised <b>their</b> prices."],
+ ["t21","Preposisi & idiom","interested in, depend on, consist of, different from","Banyak kata punya pasangan preposisi tetap yang harus dihafal.","It depends <b>on</b> the weather.","It depends <b>of</b> the weather."],
+ ["t22","Appositive","Noun, (appositive), V","Appositive adalah frasa benda yang menjelaskan benda lain, tanpa subjek dan verba sendiri.","Jakarta, <b>the capital</b>, is crowded.","Jakarta, <b>it is the capital</b>, is crowded."],
+ ["t23","Kata kerja mirip","rise/raise, lie/lay, sit/set, make/do","<i>Rise, lie, sit</i> tidak punya objek; <i>raise, lay, set</i> butuh objek. <i>Make</i> = menciptakan, <i>do</i> = melakukan tugas.","Prices <b>rose</b> sharply.","Prices <b>raised</b> sharply."],
+ ["t24","Redundansi","hindari kata yang mengulang makna","Jangan mengulang informasi: <i>return back, annual + every year, cooperate together</i>.","They <b>returned</b> home.","They <b>returned back</b> home."],
+ ["t25","It-cleft & anticipatory it","It is believed that… / It was … that…","<i>It</i> dapat menjadi subjek pengganti untuk menekankan informasi atau menyatakan pendapat umum.","<b>It is said that</b> the lake is deep.","<b>It says that</b> the lake is deep."]
+];
+
+/* ---------- Structure: [kalimat, opsi, kunci, pembahasan, topik] ---------- */
+D.S = [
+ ["The Mississippi River, ____ through ten states, is one of the longest rivers in North America.",["flows","which flows","it flows","flowing it"],1,"Klausa relatif <i>which flows</i>; verba utama sudah ada (<i>is</i>).","t9"],
+ ["____ in 1636, Harvard is the oldest institution of higher learning in the United States.",["Founded","It was founded","Founding","Having founded"],0,"Reduced passive: Harvard <i>didirikan</i> → V3.","t10"],
+ ["Not only ____ the first woman to fly solo across the Atlantic, but she also set several altitude records.",["Amelia Earhart was","was Amelia Earhart","Amelia Earhart","did Amelia Earhart be"],1,"<i>Not only</i> di awal → inversi <i>was + S</i>.","t13"],
+ ["The human brain contains ____ neurons.",["approximate 86 billion","approximately 86 billion","86 billion approximately of","approximation of 86 billion"],1,"Adverb <i>approximately</i> menerangkan bilangan.","t17"],
+ ["Rarely ____ in the wild for more than twenty years.",["wolves live","do wolves live","wolves do live","living wolves"],1,"<i>Rarely</i> di awal → inversi dengan <i>do</i>.","t13"],
+ ["The more carefully a student reads, ____ he or she understands.",["the more","more","the most","most"],0,"Pola <i>the + comparative ..., the + comparative</i>.","t14"],
+ ["Glaciers form ____ more snow falls in winter than melts in summer.",["where","which","what","whom"],0,"<i>where</i> memulai klausa keterangan tempat yang lengkap.","t12"],
+ ["It was in 1869 ____ the first transcontinental railroad was completed.",["when","that","which","since"],1,"Cleft sentence: <i>It was + keterangan + that</i>.","t25"],
+ ["Coral reefs are home to ____ of all marine species.",["about a quarter","a quarter about","about quarter","quarter about a"],0,"Urutan kuantitas: <i>about + a quarter</i>.","t18"],
+ ["The committee recommended that every applicant ____ a writing sample.",["submits","submit","submitted","is submitting"],1,"Subjunctive: <i>recommend that</i> + V1.","t8"],
+ ["____ bees communicate is through a series of movements called the waggle dance.",["The way","The way in that","That the way","Which way"],0,"<i>The way (bees communicate)</i> menjadi subjek.","t11"],
+ ["Benjamin Franklin was a printer, ____, and a diplomat.",["inventor","an inventor","he invented","inventing"],1,"Paralel: <i>a printer, an inventor, and a diplomat</i>.","t15"],
+ ["Although cotton was once the main crop of the South, ____ many other crops are grown there.",["but now","now","and now","so now"],1,"<i>Although</i> tidak boleh dipasangkan dengan <i>but</i>.","t12"],
+ ["____ the Industrial Revolution, most goods were made by hand.",["Before","Before was","It was before","Before it"],0,"Preposisi <i>Before</i> + frasa benda.","t21"],
+ ["So rapidly ____ that scientists can observe changes within a single season.",["do some insects evolve","some insects evolve","evolving insects","some insects do evolve"],0,"<i>So + adverb</i> di awal → inversi.","t13"],
+ ["Only after the invention of the telescope ____ the moons of Jupiter.",["astronomers could see","could astronomers see","astronomers seeing","seen by astronomers"],1,"<i>Only after</i> di awal → inversi.","t13"],
+ ["Penicillin, ____ by Alexander Fleming in 1928, revolutionized medicine.",["discovered","was discovered","it was discovered","discovering"],0,"Reduced relative clause pasif: <i>(which was) discovered</i>.","t10"],
+ ["Most metals expand when ____.",["heating","they are heated","heat them","are heating"],1,"Logam dipanaskan → pasif <i>they are heated</i>.","t4"],
+ ["Thomas Edison held more than one thousand patents, ____ the light bulb and the phonograph.",["including","included","they include","to include"],0,"<i>including</i> berfungsi sebagai preposisi pengantar contoh.","t21"],
+ ["____ is the largest desert in the world surprises many people.",["That Antarctica","Antarctica","Because Antarctica","Antarctica, which"],0,"Noun clause <i>That Antarctica is ...</i> menjadi subjek verba <i>surprises</i>.","t11"],
+ ["The first public library in the United States ____ in 1833 in Peterborough, New Hampshire.",["opening","was opened","to open","which opened"],1,"Kalimat butuh verba utama: <i>was opened</i>.","t1"],
+ ["Many animals are able ____ changes in air pressure before a storm.",["sense","to sense","sensing","sensed"],1,"<i>be able + to V</i>.","t5"],
+ ["Both the cheetah ____ the leopard are members of the cat family.",["or","and","nor","but"],1,"Pasangan <i>both ... and</i>.","t16"],
+ ["____, Jakarta is home to more than ten million people.",["The capital of Indonesia","It is the capital of Indonesia","Is the capital","The capital of Indonesia is"],0,"Appositive: frasa benda tanpa verba.","t22"],
+ ["If the Earth had no atmosphere, temperatures ____ extremely between day and night.",["vary","would vary","will vary","varying"],1,"Conditional tipe 2: <i>If + past, would + V1</i>.","t7"],
+ ["Since 1990, the number of electric cars on the road ____ steadily.",["increases","has increased","is increase","increasing"],1,"<i>Since</i> → present perfect; <i>the number</i> → tunggal.","t3"],
+ ["____ that the first humans arrived in the Americas more than 15,000 years ago.",["It is believed","Believing","Believed","It believes"],0,"Anticipatory it: <i>It is believed that</i>.","t25"],
+ ["Mount Everest, ____ height is about 8,849 meters, is the highest mountain on Earth.",["which","whose","its","that"],1,"Kepemilikan dalam klausa relatif → <i>whose</i>.","t9"],
+ ["The number of students studying abroad ____ every year.",["grow","grows","growing","have grown"],1,"<i>The number of</i> → verba tunggal.","t2"],
+ ["Visitors to the national park must ____ on the marked trails.",["remain","to remain","remaining","remained"],0,"Setelah modal → V1.","t6"]
+];
+
+/* ---------- Written Expression: [kalimat bertanda {X|teks}, kunci, pembahasan, topik] ---------- */
+D.W = [
+ ["Honey bees {A|is} {B|important} pollinators of {C|many} {D|crops}.",0,"Subjek jamak <i>bees</i> → <i>are</i>.","t2"],
+ ["The giraffe is the {A|taller} animal {B|in} the world, {C|reaching} heights of {D|nearly} six meters.",0,"Dibandingkan dengan seluruh dunia → <i>tallest</i>.","t14"],
+ ["Each of the {A|planets} in the solar system {B|have} {C|its} own {D|orbit}.",1,"<i>Each</i> → <i>has</i>.","t2"],
+ ["Marie Curie was the first {A|person} {B|to win} Nobel Prizes in two {C|different} {D|science}.",3,"<i>two</i> → <i>sciences</i>.","t18"],
+ ["Volcanoes {A|can} {B|be} found on {C|every continents}, {D|including} Antarctica.",2,"<i>every</i> + tunggal: <i>every continent</i>.","t18"],
+ ["{A|Despite} the cold weather, the {B|explorers} {C|continued} {D|travel} north.",3,"<i>continue</i> + V-ing: <i>traveling</i>.","t5"],
+ ["Photosynthesis {A|allows} plants {B|to convert} sunlight {C|in} chemical {D|energy}.",2,"<i>convert ... into</i>.","t21"],
+ ["Mark Twain is {A|well known} for {B|him} novels {C|about} life {D|along} the Mississippi River.",1,"Butuh possessive <i>his</i>.","t20"],
+ ["The economy of Alaska {A|depends} {B|heavy} {C|on} oil {D|production}.",1,"Menerangkan verba → <i>heavily</i>.","t17"],
+ ["Sound travels {A|more fast} {B|through} water {C|than} {D|through} air.",0,"<i>fast</i> → <i>faster</i>.","t14"],
+ ["{A|A number} of {B|important} discoveries {C|was} made {D|during} the eighteenth century.",2,"<i>A number of</i> + jamak → <i>were</i>.","t2"],
+ ["Dolphins are {A|known} for {B|their} intelligence, {C|playfulness}, and {D|they are social}.",3,"Paralel kata benda: <i>sociability</i>.","t15"],
+ ["The first successful vaccine {A|was developed} by Edward Jenner, {B|whom} {C|was} an English {D|physician}.",1,"Subjek klausa relatif → <i>who</i>.","t9"],
+ ["The Amazon rainforest {A|produces} a large share of the world's oxygen and {B|is home to} {C|million} of {D|species}.",2,"<i>millions of</i>.","t18"],
+ ["Spiders {A|are not} insects {B|because} they have eight legs {C|instead} of {D|six one}.",3,"Cukup <i>six</i>; <i>one</i> berlebihan.","t24"],
+ ["The Statue of Liberty {A|was} a gift {B|from} France {C|for} the United States {D|in} 1886.",2,"<i>a gift from ... to ...</i>.","t21"],
+ ["Hummingbirds {A|can} {B|flies} backward, an ability {C|that} few {D|other} birds have.",1,"Setelah modal → <i>fly</i>.","t6"],
+ ["Abraham Lincoln, {A|who} was the sixteenth president, {B|is} {C|remember} for {D|leading} the nation through the Civil War.",2,"Pasif: <i>is remembered</i>.","t4"],
+ ["The {A|amount} of people {B|living} in cities {C|has increased} {D|dramatically}.",0,"<i>people</i> dapat dihitung → <i>number</i>.","t18"],
+ ["Scientists {A|have} {B|recent} discovered {C|a new} species of frog {D|in} Peru.",1,"Menerangkan verba → <i>recently</i>.","t17"],
+ ["The Romans {A|build} {B|roads} that {C|are} still {D|used} today.",0,"Peristiwa lampau → <i>built</i>.","t3"],
+ ["If the dinosaurs {A|had not} {B|disappeared}, mammals {C|would not become} so {D|dominant}.",2,"Conditional tipe 3 → <i>would not have become</i>.","t7"],
+ ["The doctor insisted that the patient {A|takes} the medicine {B|twice} {C|a} {D|day}.",0,"Subjunctive → <i>take</i>.","t8"],
+ ["{A|Wrote} in 1851, {B|Moby-Dick} is now {C|considered} {D|a classic}.",0,"Novel <i>ditulis</i> → <i>Written</i>.","t10"],
+ ["Scientists still do not know {A|what} {B|does cause} {C|some} birds to {D|migrate} at night.",1,"Noun clause memakai urutan pernyataan → <i>causes</i>.","t11"],
+ ["{A|Despite} it was raining, the {B|ceremony} {C|continued} {D|as planned}.",0,"Diikuti klausa → <i>Although</i>.","t12"],
+ ["Never {A|before} {B|scientists have} {C|seen} so {D|many} stars in one image.",1,"Inversi → <i>have scientists</i>.","t13"],
+ ["Good researchers are {A|curious}, {B|careful}, and {C|patience} {D|with} details.",2,"Paralel adjektiva → <i>patient</i>.","t15"],
+ ["{A|Neither} the president {B|or} the vice president {C|attended} {D|the meeting}.",1,"<i>neither ... nor</i>.","t16"],
+ ["The museum is {A|not only} popular with tourists {B|and also} with {C|local} {D|residents}.",1,"<i>not only ... but also</i>.","t16"],
+ ["She is studying to become {A|a} engineer {B|at} {C|the} university in {D|Bandung}.",0,"Bunyi vokal → <i>an engineer</i>.","t19"],
+ ["{A|The} sun is {B|a} star at {C|a} center of {D|our} solar system.",2,"Pusat tata surya bersifat unik → <i>the center</i>.","t19"],
+ ["The company announced that {A|it} would increase {B|their} prices {C|next} {D|month}.",1,"<i>company</i> tunggal → <i>its</i>.","t20"],
+ ["Many students are interested {A|on} {B|studying} {C|abroad} {D|after} graduation.",0,"<i>interested in</i>.","t21"],
+ ["The sun {A|raises} {B|in} the east and {C|sets} {D|in} the west.",0,"Tanpa objek → <i>rises</i>.","t23"],
+ ["Please {A|lie} the books {B|on} the table {C|before} {D|leaving}.",0,"Ada objek → <i>lay</i>.","t23"],
+ ["Engineers {A|did} {B|several} improvements to {C|the} {D|original} design.",0,"<i>make improvements</i>.","t23"],
+ ["The two companies decided to {A|cooperate} {B|together} {C|on} the {D|new} project.",1,"<i>cooperate</i> sudah bermakna bersama.","t24"],
+ ["The {A|annual} festival {B|is held} {C|every year} {D|in} July.",2,"<i>annual</i> = setiap tahun.","t24"],
+ ["{A|It is} {B|estimating} that {C|nearly} half of the world's population {D|lives} in cities.",1,"Anticipatory it pasif → <i>estimated</i>.","t25"],
+ ["The Nile, {A|which} {B|flows} north {C|through} eleven countries, {D|the longest} river in Africa.",3,"Kalimat butuh verba utama → <i>is the longest</i>.","t1"],
+ ["In the deep ocean, {A|where} sunlight {B|cannot} reach, many fish {C|producing} their own {D|light}.",2,"Butuh verba utama → <i>produce</i>.","t1"],
+ ["The cheetah can run {A|extreme} {B|fast} {C|over} short {D|distances}.",0,"Menerangkan adverb <i>fast</i> → <i>extremely</i>.","t17"],
+ ["The scientist {A|which} discovered {B|the} vaccine {C|was} awarded {D|a} prize.",0,"Orang → <i>who</i>.","t9"],
+ ["Albert Einstein, {A|he was} a {B|famous} physicist, {C|developed} the theory {D|of} relativity.",0,"Appositive tanpa subjek+verba: <i>a famous physicist</i>.","t22"]
+];
+
+/* ---------- Listening ---------- */
+D.ltypes = {detail:"Detail",idiom:"Idiom",suggestion:"Saran",assumption:"Asumsi",prediction:"Prediksi",implication:"Implikasi",problem:"Masalah",topic:"Topik"};
+D.LA = [
+ [[["W","I can't believe how long this line is. We've been waiting for almost an hour."],["M","Let's come back tomorrow morning when it's less crowded."]],"What does the man suggest?",["Waiting a little longer","Returning at another time","Finding a different line","Leaving early in the evening"],1,"suggestion"],
+ [[["M","Have you finished the chemistry report yet?"],["W","Finished? I haven't even started."]],"What does the woman mean?",["She has just completed the report.","She has not begun the report.","She started it yesterday.","She does not need to write it."],1,"implication"],
+ [[["W","Professor Lee's lecture was so interesting, wasn't it?"],["M","I'll say! I could have listened for another hour."]],"What does the man mean?",["He agrees with the woman.","The lecture was too long.","He missed the lecture.","He wants to speak to the professor."],0,"idiom"],
+ [[["M","Could you lend me your notes from Tuesday's class?"],["W","I would if I hadn't already lent them to Sarah."]],"What does the woman imply?",["She will lend the notes right now.","She does not have the notes at the moment.","Sarah did not attend the class.","She did not take any notes."],1,"implication"],
+ [[["W","The library is closing in ten minutes."],["M","Then I'd better check out these books right away."]],"What will the man probably do?",["Return the books tomorrow","Borrow the books immediately","Study in the library all night","Ask the librarian for more time"],1,"prediction"],
+ [[["M","I'm thinking about taking five courses next semester."],["W","Don't you think that's biting off more than you can chew?"]],"What does the woman imply?",["The man should take more courses.","The man's schedule may be too heavy.","She wants to take the same courses.","The courses are too easy."],1,"idiom"],
+ [[["W","Did you get the apartment near campus?"],["M","No, somebody beat me to it."]],"What does the man mean?",["He decided not to rent it.","Someone else rented it first.","He lost a race.","The apartment is too far away."],1,"idiom"],
+ [[["M","Ugh, this coffee is cold."],["W","Why don't you heat it up in the microwave?"]],"What does the woman suggest?",["Buying a new cup of coffee","Warming up the coffee","Drinking tea instead","Repairing the microwave"],1,"suggestion"],
+ [[["W","I'm going to the bookstore. Do you need anything?"],["M","Now that you mention it, I could use a couple of notebooks."]],"What does the man mean?",["He would like her to buy some notebooks.","He is going to the bookstore too.","He already has enough notebooks.","He wants to talk to the store clerk."],0,"implication"],
+ [[["M","Have you seen Tom lately?"],["W","He's been keeping a low profile since the exam results came out."]],"What does the woman say about Tom?",["He has been avoiding attention.","He received very high scores.","He has become very popular.","He posted the results online."],0,"idiom"],
+ [[["M","Excuse me, what time does the next bus to the airport leave?"],["W","The three fifteen just left, so the next one is at three forty-five."]],"When does the next bus leave?",["At 3:15","At 3:30","At 3:45","At 4:15"],2,"detail"],
+ [[["M","You mean the computer lab is closed today? I thought it was open every day."]],"What had the man assumed?",["The lab was open daily.","The lab closed early on weekends.","He had no class today.","The lab had moved."],0,"assumption"],
+ [[["W","Why are you walking? Where's your bike?"],["M","I got a flat tire on the way to campus."]],"What is the man's problem?",["He lost his bicycle.","His bicycle tire is flat.","He is late for class.","He does not know the way."],1,"problem"],
+ [[["M","Did you watch the debate between the candidates last night?"],["W","Yes, but neither of them answered the question about tuition directly."]],"What are the speakers talking about?",["A political debate","A basketball game","A tuition payment","A class discussion"],0,"topic"],
+ [[["W","My headache is getting worse."],["M","The campus health center is open until six."]],"What will the woman probably do?",["Go to the health center","Wait until tomorrow","Work until six","Take a nap in class"],0,"prediction"],
+ [[["M","I can't understand these statistics problems at all."],["W","Have you thought about joining the study group on Thursdays?"]],"What does the woman suggest the man do?",["Drop the statistics class","Join a study group","Ask the professor for an extension","Study on Thursday morning alone"],1,"suggestion"],
+ [[["W","How was the final exam?"],["M","It was a piece of cake."]],"What does the man mean?",["The exam was very easy.","He ate cake after the exam.","The exam was too long.","He did not take the exam."],0,"idiom"],
+ [[["M","How much is the membership at the fitness center?"],["W","It's forty dollars a semester, but students with a campus card pay half."]],"How much do students with a campus card pay?",["Ten dollars","Twenty dollars","Forty dollars","Eighty dollars"],1,"detail"],
+ [[["W","Oh, you're taking the bus? I thought you had a car."]],"What had the woman assumed?",["The man drives to campus.","The man likes buses.","The bus is late.","The man sold his car."],0,"assumption"],
+ [[["M","Is Professor Kim's class difficult?"],["W","Let's just say most students take it twice."]],"What does the woman imply?",["The class is very hard.","The class meets twice a week.","Professor Kim is popular.","Students enjoy repeating it."],0,"implication"]
+];
+D.LBtalk=[["M","Hi Lisa, you look busy."],["W","I am. I'm applying for a summer internship at the city museum, and the application is due Friday."],["M","That sounds great. What would you be doing there?"],["W","Mostly helping the curators catalog a new collection of Native American pottery. Since I'm majoring in anthropology, it's perfect experience."],["M","Do you need anything else for the application?"],["W","Two letters of recommendation. Professor Grant already wrote one, but I still need another."],["M","Why not ask Doctor Mills? You got an A in her archaeology seminar."],["W","That's a good idea. I'll stop by her office this afternoon."]];
+D.LB=[["What is the woman applying for?",["A museum internship","A job teaching pottery","A research scholarship","An archaeology seminar"],0],["What is the woman's major?",["Art history","Anthropology","Archaeology","Museum studies"],1],["What does the woman still need?",["An official transcript","One more letter of recommendation","Her professor's signature","A writing sample"],1],["What will the woman probably do this afternoon?",["Submit her application","Visit Doctor Mills","Call Professor Grant","Go to the museum"],1]];
+D.LCtalk=[["M","Today I'd like to talk about the Erie Canal, which opened in 1825. The canal stretched about 584 kilometers across New York State, connecting the Hudson River to Lake Erie. Before the canal, moving goods from the Great Lakes region to New York City was slow and costly, because everything had to be carried overland by wagon. The canal reduced shipping costs by about ninety percent. As a result, New York City quickly became the busiest port in the country. Towns along the route, such as Buffalo and Rochester, also grew rapidly. Interestingly, many people thought the project was foolish when it was first proposed. Critics called it Clinton's Ditch, after Governor DeWitt Clinton, who strongly supported it."]];
+D.LC=[["What is the talk mainly about?",["The life of DeWitt Clinton","The Erie Canal and its effects","The ecology of the Hudson River","Wagon transportation in New York"],1],["What did the canal connect?",["The Hudson River and Lake Erie","Lake Erie and Lake Ontario","New York City and Boston","Buffalo and Canada"],0],["According to the speaker, how much did shipping costs fall?",["By about 25 percent","By about half","By about 90 percent","They did not fall"],2],["Why was the canal called Clinton's Ditch?",["Clinton dug it himself.","Critics mocked the governor who supported it.","Clinton opposed the project.","It was named after a nearby town."],1]];
+
+/* ---------- Reading ---------- */
+D.rskills = {
+ main:["Main idea / topik","Baca kalimat pertama tiap paragraf dan kalimat terakhir bacaan. Pilih jawaban yang mencakup seluruh bacaan, bukan satu detail.","What is the passage mainly about? / Which title best…"],
+ detail:["Detail","Cari kata kunci dari soal, lalu scan bacaan. Jawaban benar biasanya berupa parafrase, bukan kata yang sama persis.","According to the passage… / The author states that…"],
+ vocab:["Vocabulary in context","Ganti kata itu dengan tiap pilihan dan baca kalimatnya lagi. Arti yang umum belum tentu cocok dengan konteks.","The word X is closest in meaning to…"],
+ reference:["Reference","Lihat kata benda sebelum pronoun. Cocokkan jumlahnya (it/its → tunggal, they/them → jamak).","The word “it” refers to…"],
+ inference:["Inference","Jawaban tidak tertulis langsung tetapi pasti benar berdasarkan bacaan. Hindari pilihan yang terlalu jauh.","It can be inferred… / The author implies…"],
+ exception:["NOT / EXCEPT","Tiga pilihan disebut di bacaan; cari yang tidak disebut atau salah. Coret tiap pilihan yang Anda temukan.","Which is NOT mentioned…"],
+ purpose:["Tujuan & organisasi","Tanyakan mengapa penulis menyebut contoh itu, atau bagaimana paragraf berpindah ide (sebab-akibat, kronologi, perbandingan, pandangan lama → temuan baru).","Why does the author mention… / How is the passage organized?"]
+};
+D.R = [
+ {t:"Monarch Butterfly Migration",p:["Each autumn, millions of monarch butterflies leave their summer homes in the northern United States and Canada and travel as far as 4,800 kilometers to the mountain forests of central Mexico. This journey is remarkable because no single butterfly completes the round trip. The monarchs that fly south in the fall are several generations removed from those that left Mexico the previous spring.","Scientists have long wondered how these insects find a place they have never seen. Research suggests that monarchs rely on a sun compass located in their antennae and brain. By tracking the position of the sun and adjusting for the time of day, they maintain a southwesterly course. On cloudy days, they may also use the Earth's magnetic field as a backup guide.","The migrating generation is also physically different from summer generations. Whereas a summer monarch lives only two to six weeks, the migratory monarch can survive up to eight months. It delays reproduction and stores fat, which allows it to endure the long winter in Mexico. In recent decades, however, the number of monarchs reaching Mexico has declined sharply, largely because milkweed, the only plant on which monarch caterpillars feed, has disappeared from much of their breeding range."],
+ q:[["What is the passage mainly about?",["The diet of monarch caterpillars","The migration of monarch butterflies","The forests of central Mexico","The Earth's magnetic field"],1,"main"],
+ ["According to the passage, what is remarkable about the monarch migration?",["It takes place every eight months.","No individual butterfly makes the entire round trip.","The butterflies fly only on cloudy days.","It is completed within two weeks."],1,"detail"],
+ ["The word “maintain” in paragraph 2 is closest in meaning to",["keep","repair","change","claim"],0,"vocab"],
+ ["The word “It” in paragraph 3 refers to",["a summer monarch","the migratory monarch","reproduction","fat"],1,"reference"],
+ ["According to the passage, on cloudy days monarchs may",["stop flying completely","use the Earth's magnetic field","follow flocks of birds","return to the north"],1,"detail"],
+ ["It can be inferred from the passage that protecting milkweed would",["shorten the migration distance","help monarch populations recover","reduce the monarch's life span","damage the forests in Mexico"],1,"inference"]]},
+ {t:"The Printing Press",p:["Before the middle of the fifteenth century, books in Europe were copied by hand, usually by monks working in monasteries. A single book could take months or even years to produce, and as a result, books were rare and extremely expensive. Only wealthy individuals and religious institutions could afford to own them.","Around 1440, Johannes Gutenberg, a goldsmith from the German city of Mainz, developed a printing press that used movable metal type. Individual letters were cast in metal and could be arranged to form a page, inked, and pressed onto paper. Once a page had been printed, the letters could be reused for the next one. Gutenberg also developed an oil-based ink that adhered well to metal type, an improvement over the water-based inks used previously.","The impact of the invention was enormous. By 1500, printing presses were operating in more than 200 European cities, and millions of books had been produced. The lower cost of books encouraged literacy to spread beyond the clergy and the nobility. Ideas, too, moved faster than ever before, a development that many historians link to the scientific and religious changes of the following century."],
+ q:[["Which of the following would be the best title for the passage?",["Life in Medieval Monasteries","Gutenberg and the Spread of Printing","The Chemistry of Ink","Famous Goldsmiths of Germany"],1,"main"],
+ ["According to paragraph 1, why were books rare before 1440?",["Few people could read.","They were produced slowly by hand.","Paper was not yet available.","Monks refused to sell them."],1,"detail"],
+ ["The word “adhered” in paragraph 2 is closest in meaning to",["stuck","dried","melted","faded"],0,"vocab"],
+ ["The word “one” in paragraph 2 refers to",["a letter","a page","a press","a book"],1,"reference"],
+ ["According to the passage, Gutenberg's ink was",["water-based","oil-based","invented by monks","unsuitable for metal"],1,"detail"],
+ ["Which of the following is NOT mentioned as a result of the printing press?",["Books became less expensive.","Literacy spread more widely.","Presses opened in many cities.","Monasteries were closed."],3,"exception"]]},
+ {t:"The Dust Bowl",p:["During the 1930s, a severe ecological disaster struck the southern Great Plains of the United States. Known as the Dust Bowl, it was caused by a combination of prolonged drought and poor farming practices. In the decades before, farmers had plowed millions of acres of native grassland to plant wheat. The deep roots of the prairie grasses had held the soil in place and retained moisture even during dry periods.","When the rains failed in the early 1930s, the exposed topsoil dried out and turned to dust. Strong winds then lifted the loose soil into enormous clouds known as black blizzards. Some storms carried dust as far as the Atlantic coast, darkening the skies over New York and Washington, D.C. Crops failed repeatedly, and thousands of families were forced to abandon their farms and migrate west in search of work.","In response, the federal government established the Soil Conservation Service in 1935. The agency taught farmers techniques such as contour plowing, crop rotation, and planting rows of trees to act as windbreaks. These methods gradually reduced erosion, and by the end of the decade, as normal rainfall returned, the region began to recover."],
+ q:[["What does the passage mainly discuss?",["Wheat prices in the 1930s","The causes, effects, and response to the Dust Bowl","The history of weather in New York","The lives of farm workers in California"],1,"main"],
+ ["According to the passage, the prairie grasses",["caused the drought","kept the soil in place","were planted by the government","grew only near the coast"],1,"detail"],
+ ["The word “abandon” in paragraph 2 is closest in meaning to",["sell","leave","repair","enlarge"],1,"vocab"],
+ ["The “black blizzards” mentioned in paragraph 2 were",["heavy snowstorms","huge clouds of dust","forest fires","sudden floods"],1,"detail"],
+ ["Which technique is NOT mentioned in paragraph 3?",["Contour plowing","Crop rotation","Planting windbreaks","Using chemical fertilizers"],3,"exception"],
+ ["The author implies that the Dust Bowl",["was an entirely natural event","was partly caused by human activity","could not have been reduced","affected only one state"],1,"inference"]]},
+ {t:"Sleep and Memory",p:["For many years, sleep was viewed as a passive state in which the brain simply rested. Research over the past few decades has overturned this view. Scientists now know that the sleeping brain is remarkably active and that sleep plays a vital role in the formation of long-term memories.","During the day, new information is stored temporarily in a region of the brain called the hippocampus. While we sleep, particularly during the deep stage known as slow-wave sleep, this information is replayed and gradually transferred to the cortex, where it can be stored more permanently. In a common type of experiment, volunteers who learn a list of word pairs and then sleep tend to recall more pairs the next morning than volunteers who stay awake for the same period.","Sleep appears to do more than simply preserve memories; it also helps organize them. People who sleep after learning a task are often better at noticing hidden patterns or rules within it. For students, the implication is clear: staying up all night before an examination may actually undermine the very learning they hope to strengthen."],
+ q:[["What does the passage mainly discuss?",["Causes of sleeplessness","The role of sleep in memory","The structure of the cortex","Ways to prepare for exams"],1,"main"],
+ ["Why does the author mention an experiment with word pairs in paragraph 2?",["To show that sleep can improve recall","To describe how words are learned","To criticize the volunteers","To explain where the hippocampus is"],0,"purpose"],
+ ["The word “overturned” in paragraph 1 is closest in meaning to",["confirmed","reversed","explained","ignored"],1,"vocab"],
+ ["According to the passage, where is new information stored temporarily?",["In the cortex","In the hippocampus","In slow-wave sleep","In word pairs"],1,"detail"],
+ ["The word “them” in paragraph 3 refers to",["memories","people","patterns","rules"],0,"reference"],
+ ["The author would most likely advise students to",["study all night before an exam","sleep well after studying","avoid learning word lists","sleep only during the day"],1,"inference"],
+ ["How is the passage organized?",["An old belief is described and then replaced by newer findings.","Two equal theories are compared.","A person's life is described in time order.","A problem is followed by several unrelated solutions."],0,"purpose"]]}
+];
+
+/* ---------- Vocabulary: kata|kelas|arti|sinonim|word family|contoh|tema ---------- */
+D.vthemes = {G:"Kata akademik umum",N:"Alam & lingkungan",S:"Sains & teknologi",H:"Sejarah & masyarakat",E:"Ekonomi & pekerjaan",B:"Biologi & kesehatan",A:"Seni & budaya"};
+D.V = `abundant|adj|melimpah|plentiful|abundance (n)|Fresh water is abundant in the northern region.|G
+accelerate|v|mempercepat|speed up|acceleration (n)|Heat can accelerate a chemical reaction.|G
+acquire|v|memperoleh|obtain|acquisition (n)|Children acquire language very quickly.|G
+adjacent|adj|berdekatan|neighboring||The lab is adjacent to the library.|G
+advocate|v|mendukung, menganjurkan|support|advocate (n)|Many doctors advocate regular exercise.|G
+alter|v|mengubah|change|alteration (n)|Rivers can alter the shape of a valley.|G
+ambiguous|adj|bermakna ganda|unclear|ambiguity (n)|The instructions were ambiguous.|G
+anticipate|v|memperkirakan|expect|anticipation (n)|Farmers anticipate a good harvest this year.|G
+apparent|adj|tampak jelas|evident|apparently (adv)|It soon became apparent that the plan had failed.|G
+approximately|adv|kira-kira|roughly|approximate (adj)|The bridge is approximately 2 km long.|G
+arid|adj|kering, gersang|dry||Cacti grow well in arid climates.|N
+assess|v|menilai|evaluate|assessment (n)|Teachers assess students every semester.|G
+attain|v|mencapai|achieve|attainment (n)|She attained her goal of a 550 score.|G
+barren|adj|tandus|infertile||Nothing grows on the barren hills.|N
+bolster|v|memperkuat|strengthen||New evidence bolstered the theory.|G
+coincide|v|terjadi bersamaan|occur at the same time|coincidence (n)|The festival coincides with the harvest.|G
+comprise|v|terdiri dari|consist of||The test comprises three sections.|G
+conceal|v|menyembunyikan|hide|concealment (n)|Some insects conceal themselves on leaves.|G
+consequently|adv|akibatnya|as a result|consequence (n)|It rained; consequently, the game was cancelled.|G
+considerable|adj|cukup besar|substantial|considerably (adv)|The project required considerable effort.|G
+constrain|v|membatasi|restrict|constraint (n)|Lack of money constrained the research.|G
+crucial|adj|sangat penting|vital||Water is crucial for all living things.|G
+decline|v|menurun|decrease|decline (n)|The population of tigers has declined.|G
+deplete|v|menghabiskan|use up|depletion (n)|Overfishing depletes fish stocks.|N
+derive|v|berasal dari|come from|derivation (n)|Many English words derive from Latin.|G
+diminish|v|berkurang|lessen||The pain diminished after an hour.|G
+distinct|adj|jelas berbeda|separate|distinction (n)|There are four distinct seasons here.|G
+diverse|adj|beragam|varied|diversity (n)|Indonesia has a diverse culture.|G
+dominant|adj|dominan|prevailing|dominate (v)|English is the dominant language online.|G
+durable|adj|tahan lama|long-lasting|durability (n)|Steel is a durable material.|G
+elaborate|adj|rumit, rinci|detailed|elaborate (v)|They made an elaborate plan.|G
+eliminate|v|menghilangkan|remove|elimination (n)|Vaccines helped eliminate smallpox.|G
+emerge|v|muncul|appear|emergence (n)|New leaders emerged after the war.|G
+enhance|v|meningkatkan|improve|enhancement (n)|Practice enhances your listening skills.|G
+essential|adj|penting sekali|necessary|essence (n)|Sleep is essential for memory.|G
+evident|adj|nyata|obvious|evidence (n)|Her talent was evident from a young age.|G
+exceed|v|melebihi|surpass|excess (n)|The cost exceeded our budget.|G
+exploit|v|memanfaatkan|utilize|exploitation (n)|Plants exploit sunlight to make food.|G
+feasible|adj|mungkin dilakukan|possible|feasibility (n)|The plan is technically feasible.|G
+fluctuate|v|naik turun|vary|fluctuation (n)|Prices fluctuate every season.|E
+fragile|adj|rapuh|delicate|fragility (n)|Coral reefs are fragile ecosystems.|N
+hazardous|adj|berbahaya|dangerous|hazard (n)|Some chemicals are hazardous.|G
+hinder|v|menghambat|obstruct|hindrance (n)|Heavy rain hindered the rescue.|G
+inevitable|adj|tak terhindarkan|unavoidable|inevitably (adv)|Change is inevitable.|G
+initially|adv|pada awalnya|at first|initial (adj)|Initially, the idea was rejected.|G
+intricate|adj|rumit|complex||The carving has an intricate design.|G
+migrate|v|bermigrasi|move|migration (n)|Many birds migrate south in winter.|N
+notable|adj|patut dicatat|remarkable|notably (adv)|It was a notable achievement.|G
+obscure|adj|tidak jelas, kurang dikenal|unclear|obscurity (n)|The origin of the word is obscure.|G
+obtain|v|mendapatkan|get||You must obtain a visa first.|G
+precise|adj|tepat|exact|precision (n)|We need precise measurements.|G
+predominantly|adv|sebagian besar|mainly|predominant (adj)|The area is predominantly rural.|G
+prolong|v|memperpanjang|extend||Cold storage prolongs the life of fruit.|G
+prominent|adj|terkemuka|well-known|prominence (n)|She is a prominent scientist.|G
+rigid|adj|kaku|stiff|rigidity (n)|The rules are too rigid.|G
+scarce|adj|langka|rare|scarcity (n)|Water is scarce in the desert.|G
+significant|adj|signifikan|important|significance (n)|There was a significant increase in sales.|G
+subsequent|adj|berikutnya|following|subsequently (adv)|Subsequent studies confirmed the result.|G
+sustain|v|mempertahankan|maintain|sustainable (adj)|The soil cannot sustain more crops.|G
+thrive|v|tumbuh subur|flourish||Rice thrives in wet conditions.|N
+vast|adj|sangat luas|huge|vastly (adv)|The Sahara is a vast desert.|G
+vulnerable|adj|rentan|susceptible|vulnerability (n)|Young plants are vulnerable to frost.|G
+erosion|n|pengikisan|wearing away|erode (v)|Wind and water cause erosion of the cliffs.|N
+habitat|n|tempat hidup|environment||Wetlands are an important habitat for birds.|N
+drought|n|kemarau panjang|dry spell||The drought destroyed most of the rice crop.|N
+precipitation|n|curah hujan|rainfall||Precipitation is highest in December.|N
+fertile|adj|subur|productive|fertilize (v), fertility (n)|Volcanic soil is very fertile.|N
+irrigation|n|pengairan|watering|irrigate (v)|Irrigation allows farming in dry regions.|N
+predator|n|pemangsa|hunter|predatory (adj)|Eagles are predators of small mammals.|N
+extinct|adj|punah|vanished|extinction (n)|The dodo became extinct in the 1600s.|N
+dormant|adj|tidak aktif|inactive|dormancy (n)|The volcano has been dormant for centuries.|N
+erupt|v|meletus|explode|eruption (n)|Mount Tambora erupted in 1815.|N
+terrain|n|medan, permukaan tanah|landscape||The rocky terrain made travel difficult.|N
+sediment|n|endapan|deposit|sedimentary (adj)|Rivers carry sediment to the sea.|N
+contaminate|v|mencemari|pollute|contamination (n)|Factory waste contaminated the river.|N
+conserve|v|melestarikan, menghemat|preserve|conservation (n)|We must conserve water during the dry season.|N
+ecosystem|n|ekosistem|ecological community||A forest is a complex ecosystem.|N
+hypothesis|n|hipotesis|theory|hypothesize (v)|The experiment tested a new hypothesis.|S
+phenomenon|n|fenomena|occurrence|phenomena (pl)|Lightning is a natural phenomenon.|S
+compound|n|senyawa|mixture||Water is a compound of hydrogen and oxygen.|S
+dense|adj|padat|thick|density (n)|Lead is a very dense metal.|S
+emit|v|memancarkan|give off|emission (n)|Cars emit carbon dioxide.|S
+friction|n|gesekan|rubbing||Friction slows down a moving object.|S
+generate|v|menghasilkan|produce|generation (n), generator (n)|Dams generate electricity.|S
+innovation|n|inovasi|new idea|innovate (v), innovative (adj)|The smartphone was a major innovation.|S
+magnify|v|memperbesar|enlarge|magnification (n)|A microscope magnifies tiny objects.|S
+replicate|v|mengulang, meniru|copy|replication (n)|Other labs could not replicate the results.|S
+transmit|v|mengirimkan, menularkan|send|transmission (n)|Radio waves transmit signals over long distances.|S
+velocity|n|kecepatan|speed||Sound has a velocity of about 343 meters per second in air.|S
+yield|v|menghasilkan|produce|yield (n)|The study yielded surprising results.|S
+obsolete|adj|usang|outdated||Typewriters are now largely obsolete.|S
+dissolve|v|melarut, melarutkan|melt into liquid|solution (n)|Sugar dissolves quickly in hot water.|S
+ancestor|n|leluhur|forebear|ancestral (adj)|Our ancestors lived by hunting and gathering.|H
+artifact|n|artefak|relic||Archaeologists found artifacts made of bronze.|H
+civilization|n|peradaban|culture|civilize (v)|The Maya built an advanced civilization.|H
+colonize|v|menjajah, mendiami|settle|colony (n), colonial (adj)|Sailors from Asia colonized many Pacific islands.|H
+conquer|v|menaklukkan|defeat|conquest (n)|The army conquered the city in a week.|H
+descendant|n|keturunan|offspring|descend (v)|She is a descendant of a famous king.|H
+empire|n|kekaisaran|kingdom|imperial (adj)|The Roman Empire lasted for centuries.|H
+immigrant|n|imigran|newcomer|immigrate (v), immigration (n)|Many immigrants arrived in New York by ship.|H
+nomadic|adj|berpindah-pindah|wandering|nomad (n)|Nomadic tribes followed their herds.|H
+revolt|n|pemberontakan|rebellion|revolt (v)|Farmers led a revolt against high taxes.|H
+settlement|n|permukiman|colony|settle (v), settler (n)|The first settlement was built near the river.|H
+heritage|n|warisan budaya|tradition||Batik is part of Indonesia's cultural heritage.|H
+reform|n|pembaruan|improvement|reform (v)|The new law brought major education reform.|H
+treaty|n|perjanjian|agreement||The two countries signed a peace treaty.|H
+inhabit|v|mendiami|live in|inhabitant (n)|Polar bears inhabit the Arctic.|H
+commodity|n|komoditas|product||Coffee is an important export commodity.|E
+currency|n|mata uang|money||The rupiah is Indonesia's currency.|E
+debt|n|utang|obligation|debtor (n)|The company paid off its debt in five years.|E
+expenditure|n|pengeluaran|spending|expend (v)|Government expenditure on schools increased.|E
+revenue|n|pendapatan|income||Tourism brings revenue to the island.|E
+merchant|n|pedagang|trader|merchandise (n)|Arab merchants traded spices in the region.|E
+labor|n|tenaga kerja|work|laborer (n)|Building the canal required a lot of labor.|E
+profitable|adj|menguntungkan|lucrative|profit (n)|The new product was highly profitable.|E
+negotiate|v|bernegosiasi|bargain|negotiation (n)|Workers negotiated a higher wage.|E
+investment|n|investasi|funding|invest (v), investor (n)|Investment in roads helps the economy.|E
+surplus|n|kelebihan|excess||The country had a trade surplus last year.|E
+consumer|n|konsumen|buyer|consume (v), consumption (n)|Consumers want lower prices.|E
+monopoly|n|monopoli|exclusive control|monopolize (v)|One company held a monopoly on salt.|E
+incentive|n|insentif, dorongan|motivation||Lower taxes are an incentive to invest.|E
+wage|n|upah|pay||The minimum wage rose this year.|E
+organism|n|organisme|living thing||Bacteria are single-celled organisms.|B
+immune|adj|kebal|resistant|immunity (n)|Vaccines make people immune to some diseases.|B
+symptom|n|gejala|sign||Fever is a common symptom of flu.|B
+chronic|adj|kronis, menahun|long-lasting||She suffers from chronic back pain.|B
+nutrient|n|zat gizi|nourishment|nutrition (n)|Plants absorb nutrients from the soil.|B
+digest|v|mencerna|break down|digestion (n)|Cows digest grass in four stomach chambers.|B
+infect|v|menginfeksi|contaminate|infection (n)|The virus infects the lungs.|B
+mutation|n|mutasi|change|mutate (v)|A genetic mutation changed the color of the moth.|B
+dehydration|n|kekurangan cairan|loss of water|dehydrate (v)|Dehydration is dangerous in hot weather.|B
+inherit|v|mewarisi|receive|inheritance (n)|Children inherit traits from their parents.|B
+species|n|spesies|kind||Thousands of species live in the reef.|B
+metabolism|n|metabolisme|body chemistry|metabolic (adj)|Exercise increases your metabolism.|B
+toxic|adj|beracun|poisonous|toxin (n)|Some mushrooms are highly toxic.|B
+recover|v|pulih|get better|recovery (n)|He recovered quickly after the surgery.|B
+contagious|adj|menular|infectious||Measles is extremely contagious.|B
+aesthetic|adj|berkaitan dengan keindahan|artistic|aesthetics (n)|The building has great aesthetic value.|A
+depict|v|menggambarkan|portray|depiction (n)|The painting depicts a busy market.|A
+genre|n|jenis karya|category||Jazz is a popular musical genre.|A
+improvise|v|berimprovisasi|make up on the spot|improvisation (n)|The musicians improvised a new melody.|A
+manuscript|n|naskah|handwritten text||The library holds ancient manuscripts.|A
+narrative|n|cerita, narasi|story|narrate (v), narrator (n)|The novel has a complex narrative.|A
+ornament|n|hiasan|decoration|ornamental (adj)|The temple walls are covered with ornaments.|A
+portray|v|memerankan, melukiskan|represent|portrait (n), portrayal (n)|The actor portrayed a famous scientist.|A
+sculpture|n|patung, seni pahat|statue|sculptor (n)|The museum displays bronze sculptures.|A
+symbolize|v|melambangkan|represent|symbol (n), symbolic (adj)|The dove symbolizes peace.|A
+compose|v|menggubah, mengarang|create|composer (n), composition (n)|Mozart composed his first piece at age five.|A
+critique|n|ulasan kritis|review|critic (n), criticize (v)|Her critique of the film was fair.|A
+abstract|adj|abstrak|non-representational|abstraction (n)|Abstract art does not show real objects.|A
+audience|n|penonton|spectators||The audience applauded for five minutes.|A
+innovative|adj|inovatif|original|innovation (n)|The director used innovative camera techniques.|A`.split("\n").map(l=>{const a=l.split("|");return {w:a[0],p:a[1],m:a[2],s:a[3],f:a[4],e:a[5],th:a[6]}});
+
+/* ---------- Idiom (sering muncul di Listening Part A) ---------- */
+D.I = `a piece of cake|sangat mudah|The quiz was a piece of cake.
+hit the books|belajar dengan serius|I can't go out tonight; I have to hit the books.
+under the weather|kurang enak badan|She stayed home because she felt under the weather.
+call it a day|selesai untuk hari ini|We've worked for ten hours. Let's call it a day.
+on the same page|sepemahaman|Before we start, let's make sure we're on the same page.
+cut corners|mengambil jalan pintas sehingga hasilnya kurang baik|Don't cut corners on your lab report.
+break the ice|mencairkan suasana|The teacher told a joke to break the ice.
+keep me posted|kabari terus|Keep me posted about your test results.
+in hot water|sedang dalam masalah|He's in hot water for missing the deadline.
+pull an all-nighter|begadang semalaman|I pulled an all-nighter to finish my essay.
+see eye to eye|sependapat|My roommate and I don't see eye to eye on music.
+take a rain check|menunda ke lain waktu|Can I take a rain check on dinner? I'm busy tonight.
+up in the air|belum pasti|Our travel plans are still up in the air.
+over my head|terlalu sulit dipahami|The physics lecture went over my head.
+make ends meet|mencukupi kebutuhan hidup|He works two jobs to make ends meet.
+get the hang of|mulai terbiasa/mahir|You'll get the hang of the software soon.
+drop someone a line|mengirim kabar singkat|Drop me a line when you arrive.
+once in a blue moon|sangat jarang|I eat fast food once in a blue moon.
+by the skin of one's teeth|nyaris gagal|She passed the exam by the skin of her teeth.
+beat around the bush|bertele-tele|Stop beating around the bush and tell me the answer.
+hit the sack|pergi tidur|I'm exhausted. I'm going to hit the sack.
+on the tip of my tongue|hampir teringat|His name is on the tip of my tongue.
+fill in for|menggantikan sementara|Can you fill in for me at work on Friday?
+figure out|memahami, menemukan jawaban|I can't figure out this math problem.
+come down with|terserang penyakit|I think I'm coming down with a cold.
+look into|menyelidiki, memeriksa|The manager promised to look into the problem.
+turn down|menolak|She turned down the job offer.
+put off|menunda|Don't put off your assignment until the last minute.
+catch up on|mengejar ketertinggalan|I need to catch up on my reading this weekend.
+bite off more than one can chew|mengambil tugas melebihi kemampuan|Taking six classes is biting off more than you can chew.`.split("\n").map(l=>{const a=l.split("|");return {w:a[0],m:a[1],e:a[2]}});
+
+/* ---------- Word parts: jenis|bentuk|arti|contoh ---------- */
+D.P = `prefix|un-|tidak, kebalikan|unusual, unknown, unlock
+prefix|re-|lagi, kembali|rebuild, review, return
+prefix|pre-|sebelum|predict, prehistoric, preview
+prefix|post-|sesudah|postwar, postpone, postgraduate
+prefix|mis-|salah|misunderstand, misplace, mislead
+prefix|dis-|tidak, berlawanan|disagree, disappear, dishonest
+prefix|in-/im-/il-/ir-|tidak|invisible, impossible, illegal, irregular
+prefix|inter-|antar|international, interact, interval
+prefix|sub-|di bawah|submarine, subway, subtitle
+prefix|super-|di atas, melebihi|supernatural, supervise, superior
+prefix|trans-|melintasi|transport, transfer, transatlantic
+prefix|anti-|melawan|antibiotic, antisocial, antifreeze
+prefix|bi-|dua|bicycle, bilingual, biannual
+prefix|multi-|banyak|multicultural, multiply, multimedia
+prefix|co-/com-/con-|bersama|cooperate, combine, connect
+prefix|ex-|keluar, bekas|export, exhale, ex-president
+prefix|mono-|satu|monologue, monopoly, monotone
+root|bio|hidup|biology, biography, antibiotic
+root|geo|bumi|geography, geology, geothermal
+root|graph/gram|tulis, gambar|autograph, photograph, telegram
+root|port|bawa|import, portable, transport
+root|dict|ucap, kata|dictionary, predict, contradict
+root|spect|lihat|inspect, spectator, perspective
+root|aud|dengar|audio, audience, audible
+root|scrib/script|tulis|describe, manuscript, prescription
+root|struct|bangun|construct, structure, destruction
+root|rupt|pecah|erupt, interrupt, bankrupt
+root|tract|tarik|attract, extract, tractor
+root|vis/vid|lihat|visible, video, evidence
+root|chron|waktu|chronic, chronology, synchronize
+root|therm|panas|thermometer, thermal, thermos
+root|hydr|air|hydrate, hydrogen, dehydration
+root|phon|bunyi|telephone, symphony, phonetics
+root|ject|lempar|reject, project, inject
+suffix|-able/-ible|dapat di-|readable, visible, portable
+suffix|-ful|penuh|careful, harmful, useful
+suffix|-less|tanpa|homeless, careless, endless
+suffix|-ize|menjadikan (verba)|modernize, symbolize, colonize
+suffix|-tion/-sion|kata benda (proses/hasil)|migration, erosion, invention
+suffix|-ity|kata benda (sifat)|scarcity, diversity, density
+suffix|-ous|bersifat (adjektiva)|dangerous, numerous, famous
+suffix|-ly|dengan cara (adverb)|quickly, rapidly, heavily`.split("\n").map(l=>{const a=l.split("|");return {t:a[0],w:a[1],m:a[2],e:a[3]}});
+</script>
+<script>/* Modul Materi — teori & pembelajaran. Ditulis orisinal. */
+
+/* Contoh soal + pembahasan per topik grammar: [soal, opsi, kunci, pembahasan langkah demi langkah] */
+D.tex = {
+ t1:["The koala ____ almost entirely on eucalyptus leaves.",["feeding","feeds","to feed","fed on it"],1,"<b>Langkah 1:</b> cari subjek → <i>The koala</i>. <b>Langkah 2:</b> cari verba utama → belum ada. <b>Langkah 3:</b> pilih verba yang berkonjugasi. <i>Feeding</i> dan <i>to feed</i> bukan verba utama, sedangkan <i>fed on it</i> membuat <i>on</i> ganda. Jawaban: <b>feeds</b>."],
+ t2:["The results of the survey ____ surprising.",["was","were","is","has been"],1,"Coret frasa preposisi <i>of the survey</i>. Subjek intinya <i>results</i> (jamak), jadi verbanya <b>were</b>. Jebakan: kata terdekat <i>survey</i> berbentuk tunggal."],
+ t3:["Indonesia ____ its independence in 1945.",["has declared","declares","declared","has been declaring"],2,"Penanda waktu <i>in 1945</i> menunjuk masa lampau yang sudah selesai, jadi memakai simple past <b>declared</b>. Present perfect tidak dipakai dengan tahun yang spesifik."],
+ t4:["English ____ as an official language in more than 50 countries.",["uses","is used","using","has used"],1,"Bahasa Inggris tidak <i>menggunakan</i>, melainkan <i>digunakan</i>. Karena subjeknya penerima tindakan, dipakai pasif <b>is used</b>."],
+ t5:["Many students enjoy ____ in groups.",["study","to study","studying","studied"],2,"<i>Enjoy</i> termasuk verba yang selalu diikuti gerund (V-ing): <b>studying</b>. Hafalkan kelompoknya: <i>enjoy, finish, avoid, consider, suggest, mind, keep, practice</i>."],
+ t6:["Visitors should not ____ the animals.",["to feed","feeding","feed","fed"],2,"Setelah modal (<i>should</i>) selalu V1 tanpa <i>to</i>: <b>feed</b>."],
+ t7:["If I had studied harder, I ____ the exam.",["would pass","will pass","would have passed","passed"],2,"<i>If + had + V3</i> adalah conditional tipe 3 (masa lalu yang tidak terjadi). Pasangannya <i>would have + V3</i>: <b>would have passed</b>."],
+ t8:["The teacher demanded that the student ____ the essay.",["rewrites","rewrite","rewrote","rewriting"],1,"<i>Demand that</i> + subjunctive: V1 tanpa -s walaupun subjeknya tunggal. Jawaban: <b>rewrite</b>."],
+ t9:["The woman ____ car was stolen called the police.",["who","whose","which","whom"],1,"Hubungan <i>the woman</i> dengan <i>car</i> adalah kepemilikan (mobil milik wanita itu), jadi memakai <b>whose</b>."],
+ t10:["____ the letter, she smiled with joy.",["Read","Reading","To be read","Was reading"],1,"Subjek kalimat utama adalah <i>she</i>, dan ia yang membaca (aktif), jadi memakai V-ing: <b>Reading</b>. <i>Read</i> (V3) berarti ia <i>dibaca</i>, tidak logis."],
+ t11:["Nobody knows ____.",["where did he go","where he went","where went he","he went where"],1,"Noun clause memakai urutan pernyataan: kata tanya + S + V. Jawaban: <b>where he went</b>. Urutan tanya (<i>did he go</i>) hanya untuk kalimat tanya langsung."],
+ t12:["____ the heavy traffic, we arrived on time.",["Although","Despite","Because","Even"],1,"Setelah titik kosong ada frasa benda (<i>the heavy traffic</i>), bukan klausa, jadi butuh preposisi. Maknanya kontras → <b>Despite</b>."],
+ t13:["Hardly ____ down when the phone rang.",["I had sat","had I sat","I sat","sat I"],1,"<i>Hardly</i> (kata negatif) di awal kalimat memicu inversi: auxiliary + subjek → <b>had I sat</b>."],
+ t14:["This exam is ____ than the last one.",["more easier","easier","easiest","more easy"],1,"Ada <i>than</i>, jadi comparative. Kata dua suku berakhiran -y menjadi <i>-ier</i>: <b>easier</b>. Jangan gabungkan <i>more</i> + <i>-er</i>."],
+ t15:["The course teaches students to read, to write, and ____.",["speaking","to speak","speak","spoken"],1,"Dua unsur sebelumnya berbentuk <i>to + V</i>, jadi unsur ketiga juga: <b>to speak</b>."],
+ t16:["You can pay either in cash ____ by card.",["nor","and","or","but"],2,"<i>Either</i> selalu berpasangan dengan <b>or</b>."],
+ t17:["The children played ____ in the garden.",["happy","happily","happiness","happier"],1,"Kata yang diterangkan adalah verba <i>played</i>, jadi memakai adverb: <b>happily</b>."],
+ t18:["There is too ____ traffic in Jakarta.",["many","much","few","number"],1,"<i>Traffic</i> tidak dapat dihitung (uncountable), jadi memakai <b>much</b>. <i>Many/few</i> untuk benda yang dapat dihitung."],
+ t19:["She wants to be ____ astronaut.",["a","an","the","(no article)"],1,"<i>Astronaut</i> diawali bunyi vokal /æ/, jadi memakai <b>an</b>. Ingat: yang menentukan adalah bunyi, bukan huruf (<i>an hour</i>, <i>a university</i>)."],
+ t20:["Between you and ____, the plan will not work.",["I","me","my","mine"],1,"Setelah preposisi (<i>between</i>) dipakai bentuk objek: <b>me</b>. Kesalahan umum: <i>between you and I</i>."],
+ t21:["This book is different ____ the one I read last year.",["than","to","from","with"],2,"Dalam bahasa Inggris baku (dan TOEFL), pasangannya adalah <i>different</i> <b>from</b>."],
+ t22:["Bali, ____, attracts millions of tourists every year.",["a popular island","is a popular island","it is a popular island","which popular island"],0,"Di antara koma diperlukan keterangan tambahan. Pilihan dengan <i>is</i> akan memberi verba ganda. Frasa benda saja (appositive): <b>a popular island</b>."],
+ t23:["Please ____ the box on the table.",["lie","lay","lying","laid"],1,"Ada objek (<i>the box</i>), jadi memakai verba transitif <b>lay</b> (meletakkan). <i>Lie</i> = berbaring, tanpa objek."],
+ t24:["Let's ____ to the main topic.",["return back","return","return again back","returning"],1,"<i>Return</i> sudah berarti kembali, jadi <i>back</i> berlebihan. Jawaban: <b>return</b>."],
+ t25:["____ that coffee was first discovered in Ethiopia.",["It is said","Saying","It says","Said"],0,"Pola pendapat umum: <i>It is + V3 (said/believed/thought) + that</i>. Jawaban: <b>It is said</b>."]
+};
+
+/* Bab-bab materi: {id, t, d, s:[[judul, html]]} */
+D.M = [
+{id:"m1",t:"Mengenal TOEFL ITP",d:"Format, waktu, dan cara skor dihitung",s:[
+ ["Apa itu TOEFL ITP?","TOEFL ITP (<i>Institutional Testing Program</i>) adalah tes berbasis kertas yang dipakai banyak kampus, lembaga, dan program beasiswa di Indonesia. Formatnya sama dengan TOEFL PBT lama: tiga section pilihan ganda, tanpa speaking dan tanpa essay."],
+ ["Format ujian","<table class='tb'><thead><tr><th>Section</th><th>Bagian</th><th class='r'>Soal</th><th class='r'>Waktu</th></tr></thead><tbody><tr><td>1. Listening Comprehension</td><td>Part A (30), Part B (8), Part C (12)</td><td class='r'>50</td><td class='r'>±35 menit</td></tr><tr><td>2. Structure &amp; Written Expression</td><td>Structure (15), Written Expression (25)</td><td class='r'>40</td><td class='r'>25 menit</td></tr><tr><td>3. Reading Comprehension</td><td>5 bacaan × ±10 soal</td><td class='r'>50</td><td class='r'>55 menit</td></tr><tr><td><b>Total</b></td><td></td><td class='r'><b>140</b></td><td class='r'><b>±115 menit</b></td></tr></tbody></table>"],
+ ["Cara skor dihitung","Jumlah benar tiap section diubah menjadi <b>skor skala</b>: Listening 31–68, Structure 31–68, Reading 31–67. Skor total = (jumlah ketiga skor skala) × 10 ÷ 3, dengan rentang 310–677.<div class='calc'><b>Contoh:</b> skor skala Listening 50, Structure 52, Reading 48 → (50 + 52 + 48) × 10 ÷ 3 = <b>500</b>.</div>Tabel konversi resmi berbeda sedikit di setiap paket tes, jadi skor di aplikasi ini adalah perkiraan."],
+ ["Tidak ada pengurangan nilai","Jawaban salah tidak mengurangi skor. <b>Jangan pernah mengosongkan jawaban.</b> Kalau waktu hampir habis, isi semua soal yang tersisa dengan satu huruf yang sama."],
+ ["Target skor","Syarat berbeda untuk setiap kampus, beasiswa, dan instansi; banyak yang berada di kisaran 450–550. Selalu cek syarat resmi tujuan Anda. Sebagai gambaran, untuk mencapai ±500 Anda perlu menjawab benar kira-kira 60% di setiap section."]
+]},
+{id:"m2",t:"Listening Comprehension",d:"Strategi Part A, B, C dan 8 tipe soal",s:[
+ ["Gambaran umum","Semua audio hanya diputar <b>sekali</b>, dan pertanyaan hanya diperdengarkan, tidak ditulis. Yang tertulis di buku soal hanya empat pilihan jawaban. Gunakan jeda antar soal untuk membaca pilihan soal berikutnya."],
+ ["Part A: dialog pendek (30 soal)","Pria dan wanita berbicara satu kali masing-masing, lalu narator bertanya.<ul><li><b>Fokus pada pembicara kedua.</b> Jawaban hampir selalu ada di kalimat terakhir.</li><li><b>Jawaban benar biasanya parafrase.</b> Pilihan yang memakai kata persis sama dengan audio sering kali jebakan.</li><li><b>Waspadai kata yang bunyinya mirip</b>, misalnya <i>walk/work</i>, <i>thirty/thirteen</i>, <i>cold/called</i>.</li><li><b>Pahami makna tersirat</b>: pengandaian, idiom, dan ungkapan negatif.</li></ul>"],
+ ["8 tipe soal Part A","<table class='tb stack'><thead><tr><th>Tipe</th><th>Tanda di audio</th><th>Contoh pertanyaan</th></tr></thead><tbody><tr><td>Detail</td><td>angka, waktu, tempat</td><td>When is the exam?</td></tr><tr><td>Idiom</td><td>ungkapan tidak harfiah</td><td>What does the man mean?</td></tr><tr><td>Saran</td><td>Why don't you…, You should…, Have you tried…</td><td>What does the woman suggest?</td></tr><tr><td>Asumsi</td><td>I thought…, I assumed…, You mean…?</td><td>What had the man assumed?</td></tr><tr><td>Prediksi</td><td>I'll…, Then I'd better…</td><td>What will the woman probably do?</td></tr><tr><td>Implikasi</td><td>jawaban tidak langsung, pengandaian</td><td>What does the man imply?</td></tr><tr><td>Masalah</td><td>keluhan, kesulitan</td><td>What is the woman's problem?</td></tr><tr><td>Topik</td><td>kata kunci yang berulang</td><td>What are they talking about?</td></tr></tbody></table>"],
+ ["Contoh: implikasi lewat pengandaian","<div class='dlg'><b>W:</b> Are you coming to the party tonight?<br><b>M:</b> I would if I had finished my report.<br><b>N:</b> What does the man imply?</div><b>Pembahasan:</b> <i>I would if I had finished</i> berarti kenyataannya ia <u>belum</u> menyelesaikan laporan, jadi ia <u>tidak</u> datang. Rumus cepat: pengandaian = kebalikan dari kenyataan."],
+ ["Contoh: ungkapan setuju yang terdengar negatif","<div class='dlg'><b>W:</b> The final exam was really difficult.<br><b>M:</b> You can say that again!<br><b>N:</b> What does the man mean?</div><b>Pembahasan:</b> <i>You can say that again</i> = sangat setuju, bukan meminta mengulang. Ungkapan setuju lain yang sering keluar: <i>I'll say, Tell me about it, Same here, Neither do I, So do I</i>."],
+ ["Contoh: too dan enough","<div class='dlg'><b>M:</b> Did you buy the jacket?<br><b>W:</b> It was nice, but it was too expensive.<br><b>N:</b> What does the woman mean?</div><b>Pembahasan:</b> <i>Too + adjective</i> berarti berlebihan sehingga sesuatu tidak terjadi: ia <u>tidak</u> membeli jaket itu. Sebaliknya, <i>expensive, but…</i> tanpa <i>too</i> bisa saja tetap dibeli."],
+ ["Ungkapan yang sering menjebak","<ul><li><b>Wish</b>: <i>I wish I had more time</i> → kenyataannya waktunya tidak cukup.</li><li><b>Negatif ganda</b>: <i>It's not unusual</i> → biasa saja.</li><li><b>Almost negatif</b>: <i>hardly, barely, scarcely</i> → hampir tidak.</li><li><b>Not… until</b>: <i>I didn't start until 9</i> → baru mulai jam 9.</li><li><b>Couldn't be better</b> → sangat baik; <b>couldn't care less</b> → sama sekali tidak peduli.</li></ul>"],
+ ["Part B (8 soal) & Part C (12 soal)","Part B berisi 2 percakapan panjang, Part C berisi 3 ceramah atau pengumuman. Masing-masing diikuti 3–5 pertanyaan.<ul><li><b>Baca keempat pilihan</b> sebelum audio dimulai untuk menebak topiknya.</li><li><b>Soal pertama hampir selalu menanyakan topik utama</b>, yang biasanya disebut di awal.</li><li><b>Urutan jawaban mengikuti urutan audio.</b> Jawab sambil mendengarkan.</li><li>Ceramah sering ditutup dengan <i>Next week we'll…</i> dan ini sering menjadi soal terakhir.</li><li>Kalimat <i>It's a common myth that…</i> atau <i>Interestingly…</i> menandai informasi penting.</li></ul>"]
+]},
+{id:"m3",t:"Structure & Written Expression",d:"Cara kerja dan strategi 4 langkah",s:[
+ ["Gambaran umum","Ada 40 soal dalam 25 menit (±37 detik per soal). <b>Structure</b> (soal 1–15): pilih jawaban yang melengkapi kalimat. <b>Written Expression</b> (soal 16–40): pilih bagian bergaris bawah yang salah. Kedua bagian menguji 25 pola grammar yang sama, yang dijelaskan di menu <i>Materi Grammar</i>."],
+ ["Strategi Structure","<ol><li><b>Cari subjek dan verba utama</b> setiap klausa. Jika salah satu hilang, jawabannya pasti mengisi yang hilang itu.</li><li><b>Hitung klausa dan penghubung.</b> Dua klausa membutuhkan satu penghubung (konjungsi atau kata relatif), tidak boleh lebih dan tidak boleh kurang.</li><li><b>Cek kata di awal kalimat.</b> <i>Never, Rarely, Seldom, Only, Not only, So</i> → inversi.</li><li><b>Coret pilihan yang menambah subjek atau verba ganda</b> (misalnya <i>it is</i> saat subjek sudah ada).</li></ol>"],
+ ["Contoh dengan pembahasan","<div class='dlg'>The Amazon rainforest, ____ in nine countries, is the largest tropical forest on Earth.<br>(A) it lies &nbsp;(B) lies &nbsp;(C) which lies &nbsp;(D) lying it</div><b>Langkah 1:</b> subjek <i>The Amazon rainforest</i>, verba utama <i>is</i>, jadi sudah lengkap. <b>Langkah 2:</b> bagian di antara koma adalah keterangan tambahan dan butuh penghubung. (A) dan (B) menambah verba tanpa penghubung. (D) urutannya salah. <b>Jawaban (C) which lies.</b>"],
+ ["Strategi Written Expression","Jangan membaca kalimat berulang-ulang. Periksa keempat bagian bergaris bawah satu per satu dengan urutan cek berikut:<ol><li>Agreement subjek–verba</li><li>Bentuk verba (tense, pasif, setelah modal, gerund/infinitive)</li><li>Bentuk kata (adjective vs adverb, noun vs verb)</li><li>Tunggal/jamak dan kuantitas (<i>many/much, number/amount</i>)</li><li>Pronoun (rujukan dan bentuknya)</li><li>Preposisi dan artikel</li><li>Paralelisme dan perbandingan</li><li>Kata yang berlebihan</li></ol>"],
+ ["Contoh dengan pembahasan","<div class='dlg'>The <u>number</u><sub>A</sub> of tourists <u>visiting</u><sub>B</sub> Bali <u>have grown</u><sub>C</sub> <u>steadily</u><sub>D</sub>.</div><b>Cek 1 (agreement):</b> subjek inti <i>the number</i> → tunggal, tetapi verbanya <i>have</i> (jamak). Salah. <b>Jawaban (C)</b>, seharusnya <i>has grown</i>. Bagian lain benar: <i>number</i> cocok dengan <i>tourists</i>, <i>visiting</i> adalah reduced clause, dan <i>steadily</i> adverb yang menerangkan verba."]
+]},
+{id:"m4",t:"Reading Comprehension",d:"7 tipe soal dengan contoh dan pembahasan",s:[
+ ["Manajemen waktu","Ada 50 soal dalam 55 menit, dengan 5 bacaan. Targetkan <b>±11 menit per bacaan</b>. Jangan membaca seluruh bacaan secara detail di awal: <b>skim 1–2 menit</b> (kalimat pertama tiap paragraf), lalu langsung ke soal dan kembali ke bacaan sesuai kebutuhan."],
+ ["Bacaan contoh","<div class='psg'>(1) Honey has been found in ancient Egyptian tombs, still edible after thousands of years. Its long life is due to several natural properties. (2) First, honey contains very little water, which makes it difficult for bacteria to survive in it. Second, it is naturally acidic. Finally, bees add an enzyme that produces small amounts of hydrogen peroxide, a substance that kills germs. (3) These qualities have led people to use honey not only as food but also as a treatment for wounds, a practice that dates back to ancient times.</div>Contoh-contoh berikut memakai bacaan ini."],
+ ["1. Main idea","<div class='dlg'>What is the passage mainly about? (A) Egyptian tombs (B) Why honey lasts so long (C) How bees make honey (D) Treating wounds</div><b>Pembahasan:</b> kalimat kedua paragraf 1 menyatakan gagasan utama (<i>Its long life is due to…</i>), dan paragraf 2 mendukungnya. (A) dan (D) hanya detail, (C) tidak dibahas. <b>Jawaban (B).</b>"],
+ ["2. Detail","<div class='dlg'>According to the passage, why is it difficult for bacteria to survive in honey? (A) It is very sweet (B) It contains little water (C) It is kept in tombs (D) It is cold</div><b>Pembahasan:</b> cari kata kunci <i>bacteria</i> di bacaan: <i>contains very little water, which makes it difficult for bacteria to survive</i>. <b>Jawaban (B).</b>"],
+ ["3. Vocabulary in context","<div class='dlg'>The word “edible” in paragraph 1 is closest in meaning to (A) expensive (B) sweet (C) safe to eat (D) solid</div><b>Pembahasan:</b> konteks <i>still edible after thousands of years</i> sedang membicarakan madu yang tidak rusak. Coba ganti dengan setiap pilihan; yang paling masuk akal adalah <b>(C) safe to eat</b>."],
+ ["4. Reference","<div class='dlg'>The word “it” in paragraph 2 (<i>to survive in it</i>) refers to (A) honey (B) water (C) bacteria (D) an enzyme</div><b>Pembahasan:</b> <i>it</i> tunggal; cari kata benda tunggal sebelumnya yang logis. Bakteri sulit hidup <i>di dalam madu</i>. <b>Jawaban (A).</b> <i>Bacteria</i> jamak, jadi tidak cocok dengan <i>it</i>."],
+ ["5. Inference","<div class='dlg'>It can be inferred that hydrogen peroxide (A) makes honey sweet (B) helps protect honey from germs (C) was used in Egyptian tombs (D) is added by humans</div><b>Pembahasan:</b> bacaan menyebut hydrogen peroxide <i>kills germs</i> dan termasuk sifat yang membuat madu tahan lama. Kesimpulannya: zat itu melindungi madu. <b>Jawaban (B).</b> (D) salah karena yang menambahkan enzim adalah lebah."],
+ ["6. NOT / EXCEPT","<div class='dlg'>Which is NOT mentioned as a property of honey? (A) Low water content (B) Acidity (C) A germ-killing substance (D) High salt content</div><b>Pembahasan:</b> coret pilihan yang ada di paragraf 2: air sedikit (A), asam (B), hydrogen peroxide (C). Yang tersisa: <b>(D)</b>."],
+ ["7. Tujuan & organisasi","<div class='dlg'>Why does the author mention ancient Egyptian tombs? (A) To show how long honey can last (B) To describe Egyptian history (C) To explain how tombs were built (D) To compare honey with water</div><b>Pembahasan:</b> contoh itu langsung diikuti <i>Its long life…</i>, jadi dipakai sebagai bukti daya tahan madu. <b>Jawaban (A).</b> Pertanyaan <i>why does the author mention</i> selalu bertanya tentang fungsi contoh, bukan isi contohnya."]
+]},
+{id:"m5",t:"Vocabulary",d:"Context clues dan akar kata",s:[
+ ["Mengapa penting","Soal vocabulary in context biasanya muncul 8–12 kali di Reading. Daripada menghafal ribuan kata, latih dua keterampilan: <b>menebak dari konteks</b> dan <b>membedah bagian kata</b>. Gunakan menu <i>Vocab</i> setiap hari untuk menambah kata, dan <i>Akar Kata</i> untuk teknik kedua."],
+ ["1. Definisi langsung","<div class='dlg'>Many desert animals are <b>nocturnal</b>; that is, they are active at night.</div>Penanda definisi: <i>that is, which means, is called, or, tanda kurung, tanda pisah</i>. Arti: <b>aktif di malam hari</b>."],
+ ["2. Sinonim di sekitarnya","<div class='dlg'>The old bridge was <b>fragile</b>. Its weak supports could break at any time.</div>Kalimat berikutnya mengulang ide dengan kata lain (<i>weak, could break</i>). Arti: <b>rapuh</b>."],
+ ["3. Kontras","<div class='dlg'>Unlike his <b>gregarious</b> brother, Tom preferred to be alone.</div>Penanda kontras: <i>unlike, but, however, although, while, instead of</i>. Tom suka menyendiri, jadi kakaknya kebalikannya: <b>suka bergaul</b>."],
+ ["4. Contoh","<div class='dlg'>The museum displays <b>artifacts</b> such as pottery, tools, and jewelry.</div>Penanda contoh: <i>such as, including, for example, like</i>. Dari contoh-contohnya, arti: <b>benda buatan manusia dari masa lalu</b>."],
+ ["5. Bagian kata","<div class='dlg'><b>unpredictable</b> = un- (tidak) + pre- (sebelum) + dict (ucap) + -able (dapat)</div>Arti: tidak dapat diperkirakan sebelumnya. Pelajari 42 prefix, root, dan suffix di menu <i>Akar Kata</i>."],
+ ["Jebakan soal vocabulary","Pilihan yang benar adalah arti <b>sesuai konteks</b>, bukan arti yang paling umum. Contoh: <i>The scientist's <b>novel</b> approach…</i>. Di sini <i>novel</i> berarti <b>baru/inovatif</b>, bukan buku cerita. Selalu masukkan pilihan Anda ke kalimat dan baca ulang."]
+]},
+{id:"m6",t:"Strategi hari ujian",d:"Waktu, lembar jawaban, dan persiapan",s:[
+ ["Seminggu sebelum ujian","<ul><li>Kerjakan minimal satu model test penuh dengan waktu sungguhan.</li><li>Ulangi topik grammar dengan akurasi di bawah 60% (lihat menu <i>Analisis</i>).</li><li>Biasakan mendengarkan bahasa Inggris akademik 20–30 menit setiap hari.</li><li>Tidur cukup; lelah sangat menurunkan skor Listening.</li></ul>"],
+ ["Saat ujian","<ul><li><b>Listening:</b> jangan terpaku pada soal yang terlewat. Langsung pindah ke soal berikutnya.</li><li><b>Structure:</b> jika ragu lebih dari 40 detik, tebak lalu lanjut.</li><li><b>Reading:</b> kerjakan dulu soal vocabulary dan reference yang cepat dijawab.</li><li><b>Lembar jawaban:</b> hitamkan bulatan dengan penuh; pastikan nomor soal cocok setiap 10 soal.</li><li>Lima menit terakhir setiap section: isi semua bulatan yang masih kosong.</li></ul>"],
+ ["Rencana belajar 4 minggu","<table class='tb stack'><thead><tr><th>Minggu</th><th>Fokus</th><th>Target harian</th></tr></thead><tbody><tr><td>1</td><td>Materi Bab 1–3, grammar topik 1–12, Model Test 1 sebagai pretest</td><td>10 kata + tes harian + 3 topik grammar</td></tr><tr><td>2</td><td>Grammar topik 13–25, Listening Part A dan idiom</td><td>10 kata + tes harian + 1 set Listening</td></tr><tr><td>3</td><td>Reading (Bab 4), akar kata, ulang topik terlemah</td><td>10 kata + tes harian + 1 bacaan</td></tr><tr><td>4</td><td>Ulang Model Test 1 dan simulasi, ulang kesalahan</td><td>Tes harian + review topik terlemah</td></tr></tbody></table>"]
+]}
+];
+</script>
+<script>/* Model Test 1 — TOEFL ITP format (50 + 40 + 50). Semua soal orisinal, dengan pembahasan. */
+D.MT = D.MT || [];
+D.MT.push({
+title:"Model Test 1",
+/* Part A: [dialog, pertanyaan, opsi, kunci, tipe, pembahasan] */
+LA:[
+ [[["M","Do you know when the chemistry exam is?"],["W","It was moved from Monday to Wednesday at nine."]],"When is the chemistry exam?",["Monday at nine","Wednesday at nine","Monday afternoon","Wednesday afternoon"],1,"detail","Ujian <i>dipindah dari</i> Senin <i>ke</i> Rabu jam sembilan. Jebakan: kata <i>Monday</i> juga terdengar, tetapi itu jadwal lama."],
+ [[["W","My back hurts from carrying all these textbooks."],["M","Why don't you get a backpack with wheels?"]],"What does the man suggest?",["Carrying fewer books","Using a backpack that rolls","Seeing a doctor","Leaving the books at home"],1,"suggestion","<i>Why don't you…</i> adalah ungkapan saran. <i>Backpack with wheels</i> diparafrasekan menjadi <i>a backpack that rolls</i>."],
+ [[["M","How did your presentation go?"],["W","I was so nervous, but in the end it went off without a hitch."]],"What does the woman mean?",["Her presentation went smoothly.","She forgot part of her presentation.","She was too nervous to speak.","The presentation was cancelled."],0,"idiom","Idiom <i>go off without a hitch</i> = berjalan lancar tanpa masalah. Kata <i>but</i> menandakan hasilnya berlawanan dengan rasa gugupnya."],
+ [[["W","Are you going to the concert on Saturday?"],["M","I would if I didn't have to work."]],"What does the man imply?",["He will go after work.","He cannot go because he has to work.","He does not like concerts.","He will work at the concert."],1,"implication","Kalimat pengandaian <i>I would if I didn't…</i> berarti kenyataannya sebaliknya: ia harus bekerja, jadi tidak bisa datang."],
+ [[["M","You're still here? I thought you'd gone home for the holidays."]],"What had the man assumed?",["The woman had already left for the holidays.","The woman did not have a holiday.","The woman lived on campus.","The woman would stay for the holidays."],0,"assumption","<i>I thought…</i> menunjukkan anggapan yang ternyata salah. Ia mengira si wanita sudah pulang kampung."],
+ [[["W","The printer in the lab is out of paper again."],["M","I'll go get some from the office."]],"What will the man probably do?",["Fix the printer","Bring paper from the office","Print at home","Buy a new printer"],1,"prediction","<i>I'll go get some</i> = ia akan mengambil kertas dari kantor."],
+ [[["M","I can't log in to the course website."],["W","Maybe your password expired. You have to change it every ninety days."]],"What is the man's problem?",["He forgot the website address.","He cannot access the course website.","His computer is broken.","He has not registered for the course."],1,"problem","Masalahnya disebut langsung oleh pria: tidak bisa log in. Jawaban adalah parafrase: <i>cannot access</i>."],
+ [[["W","Have you decided on a topic for your term paper?"],["M","I'm thinking about writing on renewable energy in island nations."]],"What are the speakers discussing?",["A trip to an island","The man's research paper","A science lecture","A new energy company"],1,"topic","<i>Term paper</i> dan <i>topic</i> menunjukkan bahwa yang dibahas adalah topik makalah si pria. Pilihan lain hanya memakai kata yang terdengar."],
+ [[["W","Should I take the advanced calculus course?"],["M","If I were you, I'd play it safe and take the regular one."]],"What does the man suggest?",["Taking the less risky course","Taking both courses","Dropping calculus","Studying with a tutor"],0,"idiom","<i>Play it safe</i> = memilih pilihan yang aman, tidak berisiko, yaitu kelas reguler."],
+ [[["M","How many pages does the report have to be?"],["W","At least ten, but no more than fifteen."]],"What is the maximum length of the report?",["Ten pages","Twelve pages","Fifteen pages","Fifty pages"],2,"detail","<i>No more than fifteen</i> = maksimal lima belas. Sepuluh adalah batas minimum."],
+ [[["W","Did you like the movie?"],["M","Let's just say I'm glad I didn't pay for the ticket."]],"What does the man imply?",["He did not enjoy the movie.","The ticket was free.","He wants to see it again.","He lost his ticket."],0,"implication","Ia lega tidak membayar karena filmnya tidak layak dibayar, artinya ia tidak suka. Pilihan <i>The ticket was free</i> terdengar cocok secara harfiah, tetapi bukan maksud pembicara."],
+ [[["M","I always get sleepy in my afternoon class."],["W","Have you tried sitting in the front row?"]],"What does the woman suggest?",["Taking a morning class","Sitting closer to the front","Drinking coffee before class","Sleeping earlier at night"],1,"suggestion","<i>Have you tried…?</i> adalah bentuk saran. <i>Front row</i> diparafrasekan menjadi <i>closer to the front</i>."],
+ [[["M","Jane's going to lend me her car this weekend."],["W","Really? She doesn't usually let anyone drive it. You must be in her good books."]],"What does the woman mean?",["Jane is pleased with the man.","The man reads a lot of books.","Jane wants to sell her car.","The man is a good driver."],0,"idiom","<i>Be in someone's good books</i> = sedang disukai atau disenangi orang itu."],
+ [[["W","Oh, the lecture's in Room 210? I was sure it was in the auditorium."]],"What had the woman assumed?",["The lecture was cancelled.","The lecture would be in the auditorium.","Room 210 was closed.","The lecture would start late."],1,"assumption","<i>I was sure…</i> = anggapan yang ternyata keliru. Ia mengira kuliahnya di auditorium."],
+ [[["M","The bookstore is having a half-price sale on all dictionaries."],["W","Then this is the perfect time to replace my old one."]],"What will the woman probably do?",["Sell her old dictionary","Buy a new dictionary","Work at the bookstore","Borrow the man's dictionary"],1,"prediction","<i>Replace my old one</i> = mengganti kamus lamanya, berarti ia akan membeli kamus baru."],
+ [[["W","My roommate plays loud music every night."],["M","Have you talked to her about it?"]],"What is the woman's problem?",["Her roommate is too noisy.","She cannot find a roommate.","She does not like music.","Her radio is broken."],0,"problem","Musik keras setiap malam = teman sekamar yang berisik."],
+ [[["W","How long does it take to get to the stadium by bus?"],["M","About twenty minutes, but it's ten if you take the subway."]],"How long does it take by subway?",["About five minutes","About ten minutes","About twenty minutes","About thirty minutes"],1,"detail","Pertanyaannya tentang subway: sepuluh menit. Dua puluh menit adalah waktu dengan bus, sebuah jebakan."],
+ [[["M","Is the cafeteria food any good?"],["W","Most students eat off campus."]],"What does the woman imply?",["The cafeteria food is not very good.","The cafeteria is closed.","She works off campus.","Students cannot eat on campus."],0,"implication","Jawabannya tidak langsung. Kalau kebanyakan mahasiswa makan di luar kampus, berarti makanan kafetaria tidak enak."],
+ [[["W","I can't decide between the two job offers."],["M","Why don't you sleep on it?"]],"What does the man suggest?",["Taking time before deciding","Taking a nap now","Rejecting both offers","Asking for more money"],0,"idiom","<i>Sleep on it</i> = menunda keputusan sampai besok agar bisa dipikirkan matang."],
+ [[["M","The new parking fees are outrageous."],["W","I know. I'm going to start riding my bike to campus."]],"What are the speakers talking about?",["The cost of parking","A bicycle race","Buying a new car","Campus construction"],0,"topic","<i>Parking fees</i> = biaya parkir. Sepeda hanya solusi si wanita, bukan topik utamanya."],
+ [[["W","I lost my student ID."],["M","You should report it to the registrar's office right away."]],"What does the man suggest?",["Looking for the ID at home","Reporting the loss immediately","Borrowing a friend's ID","Waiting until next week"],1,"suggestion","<i>You should</i> = saran. <i>Right away</i> = <i>immediately</i>."],
+ [[["M","Wait, the essay is due today? I thought we had until Friday."]],"What had the man assumed?",["The essay was due on Friday.","The essay was optional.","The class was cancelled.","He had already submitted it."],0,"assumption","<i>I thought we had until Friday</i> = ia mengira tenggatnya hari Jumat."],
+ [[["W","Is the library open on Sundays?"],["M","Only in the afternoon, from one to six."]],"When is the library open on Sundays?",["All day","In the morning only","From 1:00 to 6:00 p.m.","It is closed on Sundays"],2,"detail","Detail jam disebut langsung: pukul satu sampai enam sore."],
+ [[["W","It's starting to rain, and I left my umbrella at home."],["M","You can borrow mine. I'm driving anyway."]],"What will the woman probably do?",["Go home to get her umbrella","Use the man's umbrella","Drive the man's car","Wait for the rain to stop"],1,"prediction","Pria menawarkan payungnya karena ia sendiri naik mobil. Wanita kemungkinan besar akan memakai payung itu."],
+ [[["M","Did you finish the reading for tomorrow?"],["W","I've barely scratched the surface."]],"What does the woman mean?",["She has read very little of it.","She has finished the reading.","The reading is about geology.","She lost the book."],0,"idiom","<i>Barely scratch the surface</i> = baru menyentuh sedikit sekali bagian dari sesuatu."],
+ [[["W","Can you help me move on Saturday?"],["M","Saturday? My sister's wedding is that day."]],"What does the man imply?",["He cannot help on Saturday.","He will help after the wedding.","His sister will help her.","He is getting married."],0,"implication","Ia menyebut acara lain pada hari yang sama, artinya ia tidak bisa membantu."],
+ [[["M","This is the third time this week the elevator has broken down."]],"What is the man complaining about?",["The elevator often does not work.","The stairs are too steep.","He is late three times a week.","The building is too tall."],0,"problem","<i>The third time this week</i> = sering rusak."],
+ [[["W","How's your new job?"],["M","I'm still learning the ropes."]],"What does the man mean?",["He is still learning how to do his job.","He works with ropes.","He wants to quit his job.","His job is very easy."],0,"idiom","<i>Learn the ropes</i> = mempelajari cara kerja atau dasar-dasar sesuatu yang baru."],
+ [[["M","I need to improve my English pronunciation."],["W","Try recording yourself and comparing it with native speakers."]],"What does the woman suggest the man do?",["Take a writing class","Record his own speech","Stop speaking English","Watch fewer movies"],1,"suggestion","<i>Try + V-ing</i> = saran. Ia menyarankan merekam suaranya sendiri."],
+ [[["W","Did Professor Hill accept your late paper?"],["M","Only after I explained that I had been in the hospital."]],"What does the man imply?",["The professor accepted his paper.","The professor refused his paper.","He never submitted the paper.","The professor was in the hospital."],0,"implication","<i>Only after I explained</i> = profesor menerima makalahnya setelah ia menjelaskan alasannya."]
+],
+/* Part B & C: {talk, q:[[pertanyaan, opsi, kunci, pembahasan]]} */
+LB:[
+ {talk:[["W","Professor Ortiz, do you have a minute? I'm thinking about changing my major."],["M","Of course, Kim. You're a biology major now, right?"],["W","Yes, but after taking the ecology course last semester, I've become much more interested in environmental science."],["M","That's a common change. The good news is that many of your biology courses will count toward the new major."],["W","Really? I was worried I'd have to start over."],["M","Not at all. You'd only need to add two courses in chemistry and one in statistics. If you take them this summer, you could still graduate on time."],["W","That's a relief. What do I need to do to make the change official?"],["M","Just fill out a change-of-major form at the registrar's office and bring it to me to sign."]],
+ q:[["What is the conversation mainly about?",["Choosing a summer job","Changing the woman's major","Preparing for an ecology exam","Graduating early"],1,"Kalimat pembuka: <i>I'm thinking about changing my major</i>. Seluruh percakapan membahas hal ini."],
+ ["Why did the woman become interested in environmental science?",["Her professor recommended it.","She took an ecology course.","She worked at a laboratory.","Her friends changed majors."],1,"Ia tertarik <i>after taking the ecology course last semester</i>."],
+ ["What courses does the woman need to add?",["Two in biology and one in ecology","Two in chemistry and one in statistics","One in chemistry and two in statistics","Three in environmental science"],1,"Detail angka: <i>two courses in chemistry and one in statistics</i>. Catat angka saat mendengarkan."],
+ ["What will the woman probably do next?",["Register for summer courses at a different university","Get a form from the registrar's office","Talk to her biology professor","Drop her chemistry class"],1,"Profesor menyuruhnya <i>fill out a change-of-major form at the registrar's office</i>."]]},
+ {talk:[["M","Did you see the new recycling bins in the dormitories?"],["W","Yes, the student council finally approved the program. I helped collect signatures for it."],["M","Really? How many did you get?"],["W","Almost two thousand. That convinced the administration to pay for the bins."],["M","I hope people actually use them. Last year's program failed because nobody knew what could be recycled."],["W","That's why we're putting up posters with pictures showing exactly what goes in each bin. And every month, the dormitory that recycles the most wins a pizza party."],["M","That should motivate people. Count me in if you need volunteers."]],
+ q:[["What are the speakers mainly discussing?",["A new recycling program","Student council elections","A pizza restaurant","Dormitory rules"],0,"Dibuka dengan <i>new recycling bins</i> dan seluruh percakapan membahas program daur ulang."],
+ ["How did the woman help the program?",["She designed the bins.","She collected signatures.","She paid for the posters.","She organized a party."],1,"<i>I helped collect signatures for it.</i>"],
+ ["According to the man, why did last year's program fail?",["There were not enough bins.","Students did not know what could be recycled.","The administration did not support it.","The bins were too far away."],1,"<i>Failed because nobody knew what could be recycled.</i>"],
+ ["What reward is offered to encourage recycling?",["Free textbooks","A pizza party","A cash prize","Extra course credit"],1,"Asrama yang paling banyak mendaur ulang setiap bulan mendapat <i>pizza party</i>."]]}
+],
+LC:[
+ {talk:[["M","Good morning. Today we'll look at how bats find their way in complete darkness. Most bats use a technique called echolocation. A bat produces high-pitched sounds, usually far above the range of human hearing. When these sounds hit an object, such as a tree or an insect, they bounce back as echoes. By listening to the echoes, the bat can determine the size, shape, and distance of the object. Some bats can detect an object as thin as a human hair. It's a common myth that bats are blind. In fact, all bats can see, and some large fruit bats rely mainly on their eyesight and sense of smell rather than on echolocation. Next week, we'll compare echolocation in bats with the similar system used by dolphins."]],
+ q:[["What is the talk mainly about?",["How bats use sound to find objects","Why bats sleep during the day","How dolphins hunt for food","The diet of fruit bats"],0,"Topik disebut di awal: <i>how bats find their way in complete darkness</i>, yaitu echolocation."],
+ ["What happens when a bat's sound hits an object?",["The sound becomes louder.","The sound returns as an echo.","The object makes its own sound.","The bat stops flying."],1,"<i>They bounce back as echoes</i>: suara itu kembali sebagai gema."],
+ ["What does the speaker say about bats' vision?",["Most bats are blind.","All bats can see.","Only small bats can see.","Bats see better than humans."],1,"<i>It's a common myth that bats are blind. In fact, all bats can see.</i> Kalimat <i>it's a myth</i> sering menjadi sumber soal."],
+ ["What will the class discuss next week?",["Fruit bats' sense of smell","Human hearing","A similar system in dolphins","Insects that avoid bats"],2,"Kalimat penutup: <i>Next week, we'll compare echolocation in bats with… dolphins</i>."]]},
+ {talk:[["W","Welcome to the university library. Before you begin your research, I'd like to mention a few important services. First, the library is open from seven in the morning until midnight on weekdays, but during final exams it stays open twenty-four hours. Second, you can borrow up to twenty books at a time for three weeks. If you need a book that another student has checked out, you can place a hold on it online. Finally, the third floor is a silent study area. Phone calls and group discussions are not allowed there. If you want to work with classmates, you can reserve a group study room on the second floor. Reservations can be made up to one week in advance."]],
+ q:[["Who is the talk probably intended for?",["Library employees","Students who are new to the library","Professors planning courses","Visitors to the city"],1,"<i>Welcome to the university library. Before you begin your research…</i> berarti pendengarnya mahasiswa yang baru mengenal perpustakaan."],
+ ["When is the library open twenty-four hours?",["On weekends","During final exams","Every weekday","During summer vacation"],1,"<i>During final exams it stays open twenty-four hours.</i>"],
+ ["How many books can students borrow at one time?",["Three","Seven","Twelve","Twenty"],3,"<i>Up to twenty books at a time for three weeks.</i> Jangan tertukar dengan angka tiga, yang merupakan jumlah minggu."],
+ ["Where can students work in groups?",["On the third floor","In reserved rooms on the second floor","In the lobby","Anywhere in the library"],1,"Lantai tiga adalah area hening. Kerja kelompok dilakukan di <i>group study room on the second floor</i>."]]},
+ {talk:[["M","In today's economics class, I want to talk about salt, a substance we now take for granted. For most of human history, salt was extremely valuable because it was the main way to preserve food before refrigeration. Cities grew up along the routes that carried salt, and governments often collected taxes on it. In ancient China, salt taxes provided a large share of the state's income. In parts of West Africa, where salt was scarce, historical accounts describe it being traded for gold. The value of salt began to fall in the twentieth century, when modern mining methods made it cheap and refrigerators reduced the need to preserve food with it. Today, most of the salt produced in the world is actually used not for food but for industry and for melting ice on roads."]],
+ q:[["What is the main topic of the talk?",["The history of refrigeration","The historical value of salt","Mining in West Africa","Taxes in ancient China"],1,"Seluruh ceramah membahas mengapa garam dulu sangat berharga dan bagaimana nilainya berubah."],
+ ["Why was salt so valuable in the past?",["It was used as medicine.","It was used to preserve food.","It was used to make gold.","It was found only in China."],1,"<i>It was the main way to preserve food before refrigeration.</i>"],
+ ["According to the speaker, what caused the value of salt to fall?",["New trade routes","Modern mining and refrigeration","Lower taxes","A decline in population"],1,"Dua penyebab disebut: <i>modern mining methods</i> dan <i>refrigerators</i>."],
+ ["What is most salt used for today?",["Cooking","Preserving meat","Industry and melting ice on roads","Trading for gold"],2,"<i>Most… is used not for food but for industry and for melting ice on roads.</i> Pola <i>not A but B</i>: jawabannya B."]]}
+],
+/* Structure: [kalimat, opsi, kunci, pembahasan, topik] */
+S:[
+ ["____ of the world's coffee is grown in Brazil.",["A third about","About a third","About third","Third about"],1,"Urutan yang benar: <i>about + a third</i>. Pecahan memerlukan artikel <i>a</i>.","t18"],
+ ["The Great Barrier Reef ____ visible from space.",["it is","is","being","to be"],1,"Subjek sudah ada, verba utama belum. <i>It is</i> salah karena subjeknya jadi ganda.","t1"],
+ ["Alexander Graham Bell, ____ the telephone, was also a teacher of the deaf.",["who invented","invented","he invented","inventing it"],0,"Di antara dua koma diperlukan klausa relatif <i>who invented</i>. Verba utama kalimat adalah <i>was</i>.","t9"],
+ ["Seldom ____ snow in the coastal cities of Brazil.",["there is","is there","there has","it is"],1,"<i>Seldom</i> (jarang) di awal kalimat memicu inversi: <i>is there</i>.","t13"],
+ ["Bamboo is one of the ____ plants on Earth.",["fast-growing","faster-growing","fastest-growing","most fast growing"],2,"<i>One of the</i> + superlatif + benda jamak.","t14"],
+ ["____ volcanoes erupt, they release gases into the atmosphere.",["When","Since that","During","Because of"],0,"Diikuti klausa lengkap (<i>volcanoes erupt</i>), jadi butuh konjungsi. <i>During</i> dan <i>because of</i> adalah preposisi.","t12"],
+ ["It is essential that every passenger ____ a seat belt.",["wears","wear","wearing","wore"],1,"<i>It is essential that</i> + subjunctive (V1 tanpa -s).","t8"],
+ ["The invention of the steam engine made ____ to transport goods quickly.",["possible","it possible","possibly","it possibly"],1,"Pola <i>make it + adjective + to V</i>: <i>it</i> mewakili <i>to transport goods</i>.","t25"],
+ ["____ by the strong current, the small boat drifted out to sea.",["Carried","Carrying","It carried","To carry"],0,"Perahu <i>dibawa</i> arus (pasif), jadi memakai V3 <i>Carried</i>.","t10"],
+ ["Neither the students ____ the teacher knew the answer.",["or","and","nor","but"],2,"<i>Neither</i> berpasangan dengan <i>nor</i>.","t16"],
+ ["The museum's collection includes paintings, sculptures, and ____.",["photographs","photographing","to photograph","it photographs"],0,"Paralel: tiga kata benda jamak.","t15"],
+ ["Scientists have discovered ____ some birds can recognize human faces.",["what","that","which","whose"],1,"Klausa setelahnya lengkap (S + V + O), jadi noun clause memakai <i>that</i>. <i>What</i> butuh klausa yang kekurangan subjek atau objek.","t11"],
+ ["Owls are able to hunt at night ____ their excellent hearing.",["because","because of","since","although"],1,"Diikuti frasa benda (<i>their excellent hearing</i>), jadi preposisi <i>because of</i>.","t12"],
+ ["By the time the rescue team arrived, the storm ____.",["has ended","had ended","ends","is ending"],1,"Kejadian yang lebih dulu selesai di masa lampau memakai past perfect <i>had ended</i>.","t3"],
+ ["Gold, ____, does not rust or tarnish.",["a precious metal","is a precious metal","it is a precious metal","which precious metal"],0,"Appositive: frasa benda tanpa verba, diapit koma.","t22"]
+],
+/* Written Expression: [kalimat, kunci, pembahasan, topik] */
+W:[
+ ["Kangaroos {A|carries} their {B|young} in {C|a} pouch {D|on} their bodies.",0,"Subjek jamak <i>kangaroos</i> → <i>carry</i>.","t2"],
+ ["The {A|population} of Jakarta {B|has grew} {C|rapidly} {D|since} 1970.",1,"Present perfect = <i>has + V3</i> → <i>has grown</i>.","t3"],
+ ["Earthquakes {A|cannot} {B|be} {C|predicted} {D|accurate}.",3,"Menerangkan verba <i>predicted</i> → adverb <i>accurately</i>.","t17"],
+ ["{A|Much} {B|species} of birds {C|migrate} {D|thousands of} kilometers.",0,"<i>Species</i> di sini jamak dan dapat dihitung → <i>Many</i>.","t18"],
+ ["The Pacific is {A|the} {B|most large} of {C|all} the {D|oceans}.",1,"Kata satu suku → <i>the largest</i>, bukan <i>most large</i>.","t14"],
+ ["Leonardo da Vinci was {A|a painter}, {B|a scientist}, and {C|inventing}, {D|among other things}.",2,"Paralel kata benda → <i>an inventor</i>.","t15"],
+ ["The bridge {A|was} {B|build} {C|over} the river {D|in} 1932.",1,"Pasif = <i>be + V3</i> → <i>built</i>.","t4"],
+ ["The students {A|who} projects were {B|chosen} will present {C|them} {D|on} Friday.",0,"Menyatakan kepemilikan (proyek milik siswa) → <i>whose</i>.","t9"],
+ ["{A|Although} the experiment failed, {B|but} the scientists {C|learned} a great deal {D|from} it.",1,"<i>Although</i> tidak boleh dipasangkan dengan <i>but</i>; hapus <i>but</i>.","t12"],
+ ["Not only {A|she plays} the piano, {B|but} she {C|also} {D|sings}.",0,"<i>Not only</i> di awal kalimat → inversi: <i>does she play</i>.","t13"],
+ ["{A|A} Amazon River {B|carries} more water {C|than} any other river {D|in} the world.",0,"Nama sungai memakai <i>the</i>: <i>The Amazon River</i>.","t19"],
+ ["Each of the countries {A|have} {B|its} own {C|national} {D|anthem}.",0,"<i>Each</i> → tunggal → <i>has</i>. Petunjuk: <i>its</i> juga tunggal.","t2"],
+ ["The professor asked the students {A|to finish} {B|their} essays and {C|submitting} them {D|by} Monday.",2,"Paralel dengan <i>to finish</i> → <i>(to) submit</i>.","t15"],
+ ["The price of oil {A|has risen} {B|sharp} {C|over} the past {D|year}.",1,"Menerangkan verba <i>risen</i> → <i>sharply</i>.","t17"],
+ ["Water {A|is consisted} {B|of} hydrogen {C|and} {D|oxygen}.",0,"<i>Consist of</i> tidak pernah berbentuk pasif → <i>consists</i>.","t4"],
+ ["The temperature {A|raises} {B|quickly} {C|in} the desert {D|after} sunrise.",0,"Tanpa objek → <i>rises</i>. <i>Raise</i> membutuhkan objek.","t23"],
+ ["Many people are {A|afraid} {B|from} snakes, {C|even though} most are {D|harmless}.",1,"Pasangan preposisi tetap: <i>afraid of</i>.","t21"],
+ ["Coffee {A|was} first {B|cultivated} in Ethiopia, {C|where} it {D|grows} wild for centuries.",3,"Sudah tumbuh liar berabad-abad <i>sebelum</i> dibudidayakan (masa lampau) → <i>had grown</i>.","t3"],
+ ["The museum {A|offers} free tours {B|to} visitors {C|which} {D|are} students.",2,"<i>Visitors</i> adalah orang → <i>who</i>.","t9"],
+ ["If the bridge {A|had been} {B|inspected}, the accident {C|could have} {D|avoided}.",3,"Kecelakaan <i>dihindari</i> (pasif) → <i>could have been avoided</i>.","t7"],
+ ["Mercury is {A|the} {B|closest} planet {C|to} the sun and {D|the most small}.",3,"→ <i>the smallest</i>.","t14"],
+ ["Engineers must {A|to test} {B|every} part {C|before} the plane {D|flies}.",0,"Setelah modal → V1 tanpa <i>to</i>: <i>test</i>.","t6"],
+ ["{A|The} doctors {B|recommend} that a person {C|drinks} eight glasses of water {D|a day}.",2,"<i>Recommend that</i> + subjunctive → <i>drink</i>.","t8"],
+ ["Penguins {A|cannot} fly, {B|but} they are {C|excellent} {D|swimmer}.",3,"<i>They are</i> (jamak) → <i>swimmers</i>.","t18"],
+ ["The {A|new} law {B|will} {C|effect} millions of {D|workers}.",2,"<i>Effect</i> = kata benda (dampak); verbanya <i>affect</i> (memengaruhi).","t17"]
+],
+/* Reading: {t, p:[paragraf], q:[[soal, opsi, kunci, skill, pembahasan]]} */
+R:[
+ {t:"Geysers",p:["A geyser is a hot spring that periodically erupts, shooting a column of hot water and steam into the air. Geysers are rare; fewer than a thousand exist worldwide, and roughly half of them are found in Yellowstone National Park in the United States. The rest are concentrated in a few places, including Iceland, New Zealand, Chile, and the Kamchatka Peninsula of Russia.","Three conditions are necessary for a geyser to form. First, there must be an intense source of heat beneath the ground, usually magma lying relatively close to the surface. Second, there must be a plentiful supply of water, typically from rain or melting snow that seeps down through cracks in the rock. Finally, the underground plumbing must be shaped in a particular way, with narrow passages that trap water and prevent it from circulating freely.","As water collects in these passages, the hot rock heats it far above its normal boiling point. The weight of the water above keeps the deeper water from turning into steam, much as the lid of a pressure cooker does. Eventually, however, a small amount of water near the top boils and escapes, reducing the pressure on the water below. That water then flashes into steam almost instantly, forcing the entire column upward in an eruption.","Because the conditions that create geysers are so delicate, geysers are easily disturbed. Earthquakes can alter their plumbing, causing some to stop erupting and others to become more active. Human activity can also be harmful. In several countries, geothermal power plants that pumped hot water from underground caused nearby geysers to fall silent."],
+ q:[["What does the passage mainly discuss?",["Volcanic eruptions around the world","How geysers form and why they are fragile","The history of Yellowstone National Park","The operation of geothermal power plants"],1,"main","Paragraf 2–3 menjelaskan pembentukan geyser, paragraf 4 menjelaskan kerapuhannya. Pilihan lain hanya detail."],
+ ["According to paragraph 1, Yellowstone National Park contains",["all of the geysers in the United States","roughly half of the world's geysers","fewer geysers than Iceland","the tallest geyser in the world"],1,"detail","<i>Roughly half of them are found in Yellowstone.</i>"],
+ ["The word “plentiful” in paragraph 2 is closest in meaning to",["abundant","clean","warm","hidden"],0,"vocab","<i>Plentiful</i> = banyak, berlimpah = <i>abundant</i>."],
+ ["Which of the following is NOT mentioned as necessary for a geyser to form?",["A source of heat","A supply of water","Narrow underground passages","A cold climate"],3,"exception","Tiga syarat di paragraf 2: panas, air, dan saluran sempit. Iklim dingin tidak disebut."],
+ ["Why does the author mention a pressure cooker in paragraph 3?",["To explain how pressure keeps water from boiling","To describe cooking methods in Yellowstone","To compare geysers with volcanoes","To show that geysers are dangerous"],0,"purpose","Analogi dipakai untuk menjelaskan bahwa berat air di atas menahan air di bawah agar tidak menjadi uap."],
+ ["The word “it” in paragraph 3 refers to",["rock","water","boiling point","passage"],1,"reference","<i>As water collects…, the hot rock heats it</i>: yang dipanaskan adalah air."],
+ ["According to paragraph 3, what starts an eruption?",["An earthquake shakes the ground.","Water near the top boils and escapes, lowering the pressure below.","Rain falls into the geyser.","Magma rises to the surface."],1,"detail","Air di bagian atas mendidih dan keluar, sehingga tekanan turun dan air di bawah langsung berubah menjadi uap."],
+ ["The word “alter” in paragraph 4 is closest in meaning to",["change","clean","protect","measure"],0,"vocab","<i>Alter</i> = mengubah = <i>change</i>."],
+ ["What can be inferred about geothermal power plants?",["They can damage nearby geysers.","They create new geysers.","They exist only in Iceland.","They prevent earthquakes."],0,"inference","Pembangkit itu membuat geyser di dekatnya berhenti, berarti bisa merusak geyser."],
+ ["Paragraph 4 mainly discusses",["how to visit geysers safely","threats to geysers","the height of eruptions","the chemistry of steam"],1,"purpose","Gempa bumi dan aktivitas manusia adalah ancaman bagi geyser."]]},
+ {t:"The Pony Express",p:["In the spring of 1860, a private company launched a mail service that would become one of the most famous episodes in the history of the American West. Known as the Pony Express, it carried letters between St. Joseph, Missouri, and Sacramento, California, a distance of nearly 3,000 kilometers. Before the Pony Express, mail sent by stagecoach or ship could take a month or more to reach California. The new service promised delivery in about ten days.","The system relied on speed and organization. Riders, most of them young and lightweight, traveled day and night, changing to a fresh horse at relay stations placed roughly every 15 to 25 kilometers. After covering more than 100 kilometers, a rider handed the mail pouch to the next rider, who continued the journey without delay. To reduce weight, riders carried little besides the mail, and letters were written on thin paper.","Despite its fame, the Pony Express was a financial failure. Sending a letter was expensive, and the company never earned enough to cover its costs. Its fate was sealed in October 1861, when the first transcontinental telegraph line was completed. Messages that once took days could now be sent in minutes, and the Pony Express ceased operations just two days later, after only about eighteen months of service.","Although it was short-lived, the Pony Express captured the public imagination. It demonstrated that a central route across the continent was practical, and stories of its riders' courage have been retold in books and films ever since."],
+ q:[["What is the passage mainly about?",["The building of the telegraph","The history of the Pony Express","Life in Sacramento in the 1860s","Travel by stagecoach"],1,"main","Semua paragraf membahas Pony Express: awal, cara kerja, kegagalan, dan warisannya."],
+ ["According to paragraph 1, how long could mail take by stagecoach or ship?",["About ten days","About two weeks","A month or more","Eighteen months"],2,"detail","<i>Could take a month or more.</i> Sepuluh hari adalah janji Pony Express."],
+ ["The word “launched” in paragraph 1 is closest in meaning to",["started","ended","sold","moved"],0,"vocab","<i>Launch a service</i> = memulai layanan."],
+ ["According to paragraph 2, relay stations were placed",["every 3,000 kilometers","roughly every 15 to 25 kilometers","only in large cities","at the end of each day"],1,"detail","Dinyatakan langsung di paragraf 2."],
+ ["Why were letters written on thin paper?",["To reduce weight","Because paper was cheap","To keep them secret","To protect them from rain"],0,"detail","<i>To reduce weight… letters were written on thin paper.</i>"],
+ ["The word “ceased” in paragraph 3 is closest in meaning to",["expanded","stopped","improved","continued"],1,"vocab","<i>Cease</i> = berhenti."],
+ ["The word “Its” in paragraph 3 refers to",["the Pony Express","a letter","the telegraph","the cost"],0,"reference","Kalimat sebelumnya membahas kegagalan finansial Pony Express. <i>Its fate</i> = nasib Pony Express."],
+ ["What directly led to the end of the Pony Express?",["A war in the West","The completion of a telegraph line","A shortage of horses","A decrease in mail"],1,"detail","Dua hari setelah jalur telegraf selesai, Pony Express berhenti."],
+ ["It can be inferred from paragraph 3 that the Pony Express",["was very profitable","could not compete with the speed of the telegraph","operated for many years","mainly carried packages"],1,"inference","Pesan yang dulu butuh berhari-hari kini cukup beberapa menit, jadi Pony Express kalah cepat."],
+ ["Why does the author mention books and films in paragraph 4?",["To show that the Pony Express remained famous","To list sources used by historians","To criticize inaccurate stories","To explain how riders were trained"],0,"purpose","Untuk mendukung gagasan bahwa Pony Express <i>captured the public imagination</i>."]]},
+ {t:"Desert Plants and CAM Photosynthesis",p:["Most plants take in carbon dioxide during the day through tiny openings in their leaves called stomata. Sunlight provides the energy needed to turn this carbon dioxide into sugar through photosynthesis. Open stomata, however, also allow water to escape. For plants in hot, dry deserts, keeping stomata open during the heat of the day could cause them to lose water faster than their roots can replace it.","Many desert plants, including cacti and agave, have solved this problem with a special process known as CAM photosynthesis. These plants open their stomata only at night, when the air is cooler and more humid and less water is lost. They absorb carbon dioxide and store it in the form of an acid. When the sun rises, they close their stomata tightly. During the day, the stored acid is broken down to release carbon dioxide inside the leaf, where it can be used for photosynthesis while the plant remains sealed.","This strategy is remarkably efficient in terms of water. A CAM plant may lose only a fraction of the water that an ordinary plant of similar size would lose. The trade-off is growth. Because the amount of carbon dioxide a plant can store overnight is limited, CAM plants usually grow much more slowly than other plants.","Interestingly, CAM photosynthesis is not limited to deserts. It is also found in some plants that live on tree branches in tropical rain forests, such as certain orchids. Although rain is frequent there, these plants have no access to soil and must survive periods when their roots dry out."],
+ q:[["What is the main topic of the passage?",["How some plants save water through CAM photosynthesis","Why deserts receive little rain","The structure of plant roots","How orchids grow in rain forests"],0,"main","Topik utama adalah proses CAM sebagai cara menghemat air. Anggrek hanya contoh di paragraf 4."],
+ ["According to paragraph 1, why is keeping stomata open a problem for desert plants?",["Insects can enter the leaves.","Water escapes through them.","Sunlight cannot reach the leaves.","Carbon dioxide is lost."],1,"detail","<i>Open stomata… also allow water to escape.</i>"],
+ ["The word “humid” in paragraph 2 is closest in meaning to",["moist","dark","windy","dusty"],0,"vocab","<i>Humid</i> = lembap = <i>moist</i>."],
+ ["When do CAM plants absorb carbon dioxide?",["At noon","At night","Only after rain","Only in winter"],1,"detail","<i>Open their stomata only at night.</i>"],
+ ["The word “They” in paragraph 2 refers to",["stomata","CAM plants","deserts","acids"],1,"reference","Subjek kalimat sebelumnya: <i>These plants open their stomata…</i> lalu <i>They absorb…</i>"],
+ ["In what form do CAM plants store carbon dioxide?",["Sugar","Water","An acid","Oxygen"],2,"detail","<i>Store it in the form of an acid.</i>"],
+ ["The phrase “trade-off” in paragraph 3 is closest in meaning to",["a cost that balances a benefit","a type of profit","a scientific discovery","a mistake"],0,"vocab","Hemat air (keuntungan) dibayar dengan pertumbuhan lambat (kerugian)."],
+ ["It can be inferred that a cactus, compared with a typical garden plant of similar size,",["grows more slowly","needs more water","has larger leaves","cannot survive in heat"],0,"inference","Kaktus adalah tanaman CAM, dan tanaman CAM <i>grow much more slowly</i>."],
+ ["Why does the author mention orchids in paragraph 4?",["To show that CAM also occurs outside deserts","To compare flowers with cacti","To explain how rain forests form","To show that orchids need soil"],0,"purpose","Kalimat pertama paragraf 4: <i>not limited to deserts</i>, lalu anggrek diberikan sebagai contoh."],
+ ["Which of the following is NOT mentioned as a plant that uses CAM photosynthesis?",["Cacti","Agave","Certain orchids","Rice"],3,"exception","Kaktus dan agave (paragraf 2) serta anggrek (paragraf 4) disebut. Padi tidak disebut."]]},
+ {t:"Urban Heat Islands",p:["On a summer afternoon, the center of a large city can be several degrees warmer than the surrounding countryside. This phenomenon, known as the urban heat island effect, has been recognized since the early nineteenth century, when observers noticed that London was consistently warmer than nearby rural areas.","Several factors contribute to the effect. Dark surfaces such as asphalt roads and rooftops absorb large amounts of solar energy during the day and release it slowly at night. Buildings also block wind that would otherwise carry heat away, and the scarcity of trees means there is little shade and little cooling from the evaporation of water from leaves. In addition, cars, air conditioners, and factories release waste heat directly into the air.","The consequences can be serious. Higher temperatures increase the demand for electricity for air conditioning, which in turn leads to more air pollution from power plants. During heat waves, the effect can also endanger human health, particularly among elderly people and those without access to cooling.","Cities around the world are experimenting with solutions. Some have painted roofs white or other light colors so that they reflect sunlight instead of absorbing it. Others are planting trees along streets and creating green roofs covered with vegetation. Studies suggest that such measures can noticeably lower surface temperatures, making cities both more comfortable and more energy efficient."],
+ q:[["What does the passage mainly discuss?",["The climate of London","The causes, effects, and solutions of urban heat islands","How air conditioners work","The history of city planning"],1,"main","Paragraf 2 membahas penyebab, paragraf 3 dampak, paragraf 4 solusi."],
+ ["According to paragraph 1, the effect was first noticed",["in the early 1800s in London","in the 1900s in rural areas","by modern satellites","in several cities at once"],0,"detail","<i>Since the early nineteenth century… London.</i> Abad ke-19 = 1800-an."],
+ ["The word “consistently” in paragraph 1 is closest in meaning to",["regularly","rarely","slightly","suddenly"],0,"vocab","<i>Consistently</i> = secara konsisten, selalu = <i>regularly</i>."],
+ ["According to paragraph 2, dark surfaces",["reflect most sunlight","absorb solar energy and release it at night","block the wind","produce waste heat"],1,"detail","Disebut langsung di kalimat kedua paragraf 2."],
+ ["Which of the following is NOT mentioned as a cause of the effect?",["Dark surfaces","Buildings blocking wind","Waste heat from cars","Rising sea levels"],3,"exception","Penyebab di paragraf 2: permukaan gelap, gedung, sedikit pohon, dan panas buangan. Kenaikan permukaan laut tidak disebut."],
+ ["The word “it” in paragraph 2 refers to",["solar energy","asphalt","the day","the rooftop"],0,"reference","<i>Absorb… solar energy… and release it</i>: yang dilepas adalah energi matahari."],
+ ["Paragraph 3 implies that the heat island effect",["can create a cycle of more energy use and pollution","has no effect on health","reduces electricity demand","affects only young people"],0,"inference","Panas → AC lebih banyak → listrik lebih banyak → polusi lebih banyak, sebuah lingkaran sebab-akibat."],
+ ["The word “endanger” in paragraph 3 is closest in meaning to",["threaten","improve","measure","ignore"],0,"vocab","<i>Endanger</i> = membahayakan = <i>threaten</i>."],
+ ["Why have some cities painted roofs white?",["To make them last longer","To reflect sunlight","To grow plants on them","To attract tourists"],1,"detail","<i>So that they reflect sunlight instead of absorbing it.</i>"],
+ ["How is the passage organized?",["A phenomenon is described, then its causes, effects, and possible solutions.","Two cities are compared.","Events are listed in time order.","An argument is presented and then rejected."],0,"purpose","Urutan paragraf: definisi → penyebab → dampak → solusi."]]},
+ {t:"Polynesian Navigation",p:["Long before European explorers crossed the Pacific, Polynesian navigators settled islands scattered across an area larger than any other region inhabited by a single culture. Over a period of more than two thousand years, they reached places as distant from one another as Hawaii, New Zealand, and Easter Island, sailing in large double-hulled canoes without maps or instruments.","Their success depended on detailed knowledge of the natural world. Navigators memorized the points on the horizon where particular stars rose and set, and they used these as a kind of compass at night. During the day, they observed the direction of ocean swells, which could remain steady for long distances. Skilled navigators were said to feel the motion of the swells through the hull of the canoe.","Signs of land were also important. Certain seabirds fly out to sea in the morning to feed and return to land at dusk; following them could lead a canoe to an island beyond the horizon. Clouds that formed over islands, and the greenish reflection of shallow lagoons on the bottom of clouds, also signaled land.","For many years, some scholars doubted that such voyages could have been made on purpose and suggested that the islands were settled by canoes drifting accidentally. In 1976, however, a team sailed a reconstructed canoe from Hawaii to Tahiti using only traditional methods. The successful voyage of nearly 4,000 kilometers showed that deliberate long-distance navigation was entirely possible."],
+ q:[["What is the passage mainly about?",["Traditional Polynesian methods of navigation","European exploration of the Pacific","The geography of Easter Island","The construction of modern canoes"],0,"main","Paragraf 2–3 adalah teknik navigasi, paragraf 4 adalah bukti bahwa teknik itu berhasil."],
+ ["The word “scattered” in paragraph 1 is closest in meaning to",["spread out","crowded","hidden","flooded"],0,"vocab","<i>Scattered</i> = tersebar = <i>spread out</i>."],
+ ["According to paragraph 2, how did navigators find direction at night?",["By using a magnetic compass","By watching where stars rose and set","By following the moon only","By listening to the waves"],1,"detail","<i>Memorized the points on the horizon where particular stars rose and set.</i>"],
+ ["According to paragraph 2, ocean swells were useful because they",["remained steady over long distances","showed the depth of the water","carried canoes faster","warned of storms"],0,"detail","<i>Which could remain steady for long distances.</i>"],
+ ["The word “them” in paragraph 3 refers to",["seabirds","islands","canoes","navigators"],0,"reference","<i>Certain seabirds fly out… following them</i>: yang diikuti adalah burung laut."],
+ ["Why would birds returning to land at dusk be useful to navigators?",["They show the direction of an island.","They can be caught for food.","They predict the weather.","They show where fish are."],0,"inference","Jika burung kembali ke daratan pada sore hari, arah terbangnya menunjuk ke pulau."],
+ ["According to paragraph 3, a greenish color on the bottom of clouds indicated",["an approaching storm","a shallow lagoon","a large forest","deep ocean water"],1,"detail","<i>The greenish reflection of shallow lagoons on the bottom of clouds.</i>"],
+ ["The word “deliberate” in paragraph 4 is closest in meaning to",["intentional","accidental","dangerous","slow"],0,"vocab","Lawan kata dari <i>drifting accidentally</i>; <i>deliberate</i> = disengaja."],
+ ["Why does the author mention the 1976 voyage?",["To support the view that the voyages were intentional","To describe modern sailing technology","To show that Tahiti was settled last","To criticize earlier scholars' methods"],0,"purpose","Pelayaran itu membuktikan bahwa navigasi jarak jauh secara sengaja mungkin dilakukan, membantah teori hanyut."],
+ ["Which of the following is NOT mentioned as a clue used by navigators?",["Stars","Ocean swells","Seabirds","A magnetic compass"],3,"exception","Paragraf 1: <i>without maps or instruments</i>. Bintang, ombak, dan burung disebut; kompas tidak."]]}
+]
+});
+</script>
+<script>
+{
+const T=Object.fromEntries(D.topics.map(t=>[t[0],t]));
+/* ===================== STATE ===================== */
+const KEY="toefl.v1";
+let st={lv:{},daily:{},sims:[],tg:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x)st=Object.assign(st,x);if(!st.tg)st.tg={}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const pad=n=>String(n).padStart(2,"0");
+const dkey=(d=new Date())=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const TODAY=dkey();
+const DAYNO=Math.floor((new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())-new Date(2026,0,1))/864e5);
+function rng(seed){let h=1779033703;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),3432918353),h=h<<13|h>>>19;return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+function shuffle(a,r=Math.random){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const todayWords=()=>{const n=D.V.length,s=((DAYNO*10)%n+n)%n;return Array.from({length:10},(_,i)=>D.V[(s+i)%n])};
+function streak(){let n=0,d=new Date();if(st.daily[dkey(d)]==null)d.setDate(d.getDate()-1);while(st.daily[dkey(d)]!=null){n++;d.setDate(d.getDate()-1)}return n}
+const acc=t=>{const x=st.tg[t];return x&&x.n?x.ok/x.n:null};
+function rec(tag,ok){if(!tag)return;const x=st.tg[tag]||(st.tg[tag]={ok:0,n:0});x.n++;if(ok)x.ok++}
+function weakTopics(k=3){return D.topics.map(t=>({t,a:acc(t[0])})).sort((a,b)=>(a.a==null?.5:a.a)-(b.a==null?.5:b.a)).slice(0,k).map(x=>x.t)}
+
+/* ===================== SPEECH ===================== */
+const SY=window.speechSynthesis;let voices=[];
+function loadV(){try{voices=SY.getVoices().filter(v=>/^en[-_]/i.test(v.lang))}catch(e){}}
+if(SY){loadV();SY.onvoiceschanged=loadV}
+function pickV(who){if(!voices.length)return null;const us=voices.filter(v=>/US/i.test(v.lang));const pool=us.length?us:voices;
+ const fem=pool.find(v=>/female|samantha|zira|aria|jenny|google us english/i.test(v.name));
+ const mal=pool.find(v=>/male|david|guy|alex|daniel|fred/i.test(v.name)&&!/female/i.test(v.name));
+ if(who==="W")return fem||pool[0];if(who==="M")return mal||pool[pool.length>1?1:0];return pool[0]}
+function speak(lines){if(window.AndroidTTS){try{if(!AndroidTTS.ready()){toast("Suara bahasa Inggris belum tersedia. Pasang paket English di Pengaturan > Text-to-speech.");return}AndroidTTS.stop();lines.forEach(l=>AndroidTTS.speak(l[1],l[0]==="W"?1.25:l[0]==="M"?0.8:1,0.92))}catch(e){}return}
+ if(!SY){toast("Perangkat ini tidak mendukung audio teks-ke-suara.");return}
+ SY.cancel();lines.forEach(l=>{const u=new SpeechSynthesisUtterance(l[1]);u.lang="en-US";const v=pickV(l[0]);if(v)u.voice=v;u.pitch=l[0]==="W"?1.25:l[0]==="M"?0.8:1;u.rate=0.92;SY.speak(u)})}
+function toast(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#11211f;color:#fff;padding:12px 18px;border-radius:12px;z-index:9;max-width:90vw";document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+
+/* ===================== ITEM BUILDERS ===================== */
+const L4=["A","B","C","D"];
+function mix(o,a,seed){const r=rng("o"+seed),idx=shuffle([0,1,2,3].slice(0,o.length),r);return {o:idx.map(i=>o[i]),a:idx.indexOf(a)}}
+const MX=x=>Object.assign(x,mix(x.o,x.a,x.q));
+const itLA=()=>D.LA.map(x=>MX({sec:"Listening",k:"la",audio:x[0].concat([["N",x[1]]]),q:x[1],o:x[2],a:x[3],tag:"L:"+x[4],lab:D.ltypes[x[4]],tr:x[0]}));
+const itLB=()=>D.LB.map(x=>MX({sec:"Listening",k:"lg",grp:"B",talk:D.LBtalk,audio:[["N",x[0]]],q:x[0],o:x[1],a:x[2],tr:D.LBtalk,lab:"Part B"}));
+const itLC=()=>D.LC.map(x=>MX({sec:"Listening",k:"lg",grp:"C",talk:D.LCtalk,audio:[["N",x[0]]],q:x[0],o:x[1],a:x[2],tr:D.LCtalk,lab:"Part C"}));
+const itS=()=>D.S.map(x=>MX({sec:"Structure",k:"s",q:x[0].replace("____","<b>________</b>"),o:x[1],a:x[2],e:x[3],tag:x[4],lab:T[x[4]][1]}));
+const weHtml=s=>s.replace(/\{([A-D])\|([^}]+)\}/g,(m,l,t)=>"<u>"+t+"</u><sub>"+l+"</sub>");
+const itW=()=>D.W.map(x=>({sec:"Written Expression",k:"w",q:weHtml(x[0]),o:[...x[0].matchAll(/\{[A-D]\|([^}]+)\}/g)].map(m=>m[1]),a:x[1],e:x[2],tag:x[3],lab:T[x[3]][1]}));
+const itR=ri=>D.R[ri].q.map(x=>MX({sec:"Reading",k:"r",P:D.R[ri],q:x[0],o:x[1],a:x[2],tag:"R:"+x[3],lab:D.rskills[x[3]][0]}));
+function mtItems(m){
+ const L=m.LA.map(x=>MX({sec:"Listening",k:"la",audio:x[0].concat([["N",x[1]]]),q:x[1],o:x[2],a:x[3],tag:"L:"+x[4],lab:D.ltypes[x[4]],tr:x[0],e:x[5]}));
+ const grp=(arr,P)=>arr.flatMap((g,gi)=>g.q.map(x=>MX({sec:"Listening",k:"lg",grp:P+(gi+1),talk:g.talk,audio:[["N",x[0]]],q:x[0],o:x[1],a:x[2],tr:g.talk,lab:"Part "+P,e:x[3]})));
+ const S_=m.S.map(x=>MX({sec:"Structure",k:"s",q:x[0].replace("____","<b>________</b>"),o:x[1],a:x[2],e:x[3],tag:x[4],lab:T[x[4]][1]}));
+ const W_=m.W.map(x=>({sec:"Written Expression",k:"w",q:weHtml(x[0]),o:[...x[0].matchAll(/\{[A-D]\|([^}]+)\}/g)].map(z=>z[1]),a:x[1],e:x[2],tag:x[3],lab:T[x[3]][1]}));
+ const R_=m.R.flatMap(P=>P.q.map(x=>MX({sec:"Reading",k:"r",P,q:x[0],o:x[1],a:x[2],tag:"R:"+x[3],lab:D.rskills[x[3]][0],e:x[4]})));
+ return {items:[...L,...grp(m.LB,"B"),...grp(m.LC,"C"),...S_,...W_,...R_],secs:[{name:"Section 1 · Listening",n:L.length+m.LB.length*4+m.LC.length*4,min:0},{name:"Section 2 · Structure & Written Expression",n:S_.length+W_.length,min:25},{name:"Section 3 · Reading",n:R_.length,min:55}]};
+}
+const itRall=()=>D.R.flatMap((r,i)=>itR(i));
+function mc(pool,item,key,r){const o=shuffle([item[key],...shuffle(pool.filter(z=>z!==item&&z[key]!==item[key]),r).slice(0,3).map(z=>z[key])],r);return {o,a:o.indexOf(item[key])}}
+const itVocab=(ws,r=Math.random)=>ws.map(v=>({sec:"Vocabulary",k:"v",q:"The word <b>“"+esc(v.w)+"”</b> is closest in meaning to<br><span class='small' style='font-weight:400'>"+esc(v.e)+"</span>",...mc(D.V,v,"s",r),e:esc(v.w)+" = "+esc(v.m),tag:"vocab",lab:"Sinonim"}));
+const itIdiom=(is,r=Math.random)=>is.map(v=>({sec:"Idiom",k:"v",q:"Apa arti <b>“"+esc(v.w)+"”</b>?<br><span class='small' style='font-weight:400'>"+esc(v.e)+"</span>",...mc(D.I,v,"m",r),e:"",tag:"idiom",lab:"Idiom"}));
+const itPart=(ps,r=Math.random)=>ps.map(v=>({sec:"Akar kata",k:"v",q:"<b>"+esc(v.w)+"</b> ("+v.t+") berarti…<br><span class='small' style='font-weight:400'>contoh: "+esc(v.e)+"</span>",...mc(D.P,v,"m",r),e:"",tag:"parts",lab:"Akar kata"}));
+
+/* ===================== QUIZ ENGINE ===================== */
+let Q=null,tick=null;
+function start(items,opt){if(!items.length){toast("Belum ada soal.");return}
+ Q={items,i:0,ans:items.map(()=>null),played:{},mode:opt.mode||"practice",title:opt.title,end:opt.min?Date.now()+opt.min*60000:0,tag:opt.tag,trOpen:{},cs:0,secs:null};
+ if(opt.secs){let f=0;Q.secs=opt.secs.map(s=>{const r={...s,from:f,to:f+s.n};f+=s.n;return r});}
+ if(window.AndroidTTS)try{AndroidTTS.stop()}catch(e){};if(SY)SY.cancel();show("quiz");clearInterval(tick);
+ if(Q.secs){startSec();return}
+ if(Q.end){tick=setInterval(timer,1000);timer()}else $("#qTimer").innerHTML="";render()}
+const rng_=()=>Q.secs?[Q.secs[Q.cs].from,Q.secs[Q.cs].to]:[0,Q.items.length];
+function startSec(){const s=Q.secs[Q.cs];Q.i=s.from;clearInterval(tick);Q.end=s.min?Date.now()+s.min*60000:0;
+ if(Q.end){tick=setInterval(timer,1000);timer()}else $("#qTimer").innerHTML="";render();window.scrollTo(0,0)}
+function nextSec(){if(window.AndroidTTS)try{AndroidTTS.stop()}catch(e){};if(SY)SY.cancel();if(Q.secs&&Q.cs<Q.secs.length-1){Q.cs++;toast("Mulai "+Q.secs[Q.cs].name);startSec()}else finish()}
+function timer(){const s=Math.max(0,Math.round((Q.end-Date.now())/1000));$("#qTimer").innerHTML="<span class='timer'>"+pad(Math.floor(s/60))+":"+pad(s%60)+"</span>";if(!s){clearInterval(tick);toast("Waktu habis!");nextSec()}}
+const qtext=x=>x.k==="r"||x.k==="la"||x.k==="lg"?esc(x.q):x.q;
+function render(){const it=Q.items[Q.i],[a0,a1]=rng_(),n=a1-a0,test=Q.mode==="test",picked=Q.ans[Q.i],locked=!test&&picked!==null;
+ $("#qTitle").textContent=Q.secs?Q.title+" · "+Q.secs[Q.cs].name:Q.title;$("#qBar").style.width=((Q.i-a0+1)/n*100)+"%";
+ let h="<div class='row small' style='gap:8px'>"+esc(it.sec)+" · Soal "+(Q.i+1)+(Q.secs?"":" dari "+n)+(test||!it.lab?"":" <span class='chip'>"+esc(it.lab)+"</span>")+"</div>";
+ if(it.k==="r"){const P=it.P;h+="<div class='passage'><b>"+esc(P.t)+"</b>"+P.p.map((p,i)=>"<p><span class='small'>("+(i+1)+")</span> "+esc(p)+"</p>").join("")+"</div>"}
+ if(it.k==="la"||it.k==="lg"){const key=it.k==="la"?"a"+Q.i:"g"+it.grp,once=test&&Q.played[key];
+  h+="<div class='audio' style='margin-top:10px'>";
+  if(it.k==="lg")h+="<button class='btn' data-play='talk' "+(once?"disabled":"")+">▶ "+(it.grp[0]==="B"?"Putar percakapan":"Putar ceramah")+(test?" (1x)":"")+"</button><button class='btn alt' data-play='q' "+(test&&Q.played["q"+Q.i]?"disabled":"")+">▶ Putar pertanyaan</button>";
+  else h+="<button class='btn' data-play='a' "+(once?"disabled":"")+">▶ Putar audio"+(test?" (1x)":"")+"</button>";
+  if(!test)h+="<button class='btn alt' data-tr>Transkrip</button>";
+  h+="</div>";
+  if(!test&&Q.trOpen[Q.i])h+="<div class='tr'>"+it.tr.map(l=>"<p style='margin:4px 0'><b>"+(l[0]==="W"?"Woman":"Man")+":</b> "+esc(l[1])+"</p>").join("")+"<p style='margin:4px 0'><b>Narrator:</b> "+esc(it.q)+"</p></div>";
+  h+="<p class='small'>"+(test?"Pertanyaan diperdengarkan, tidak tertulis (seperti ujian asli).":"Dengarkan, lalu pilih jawaban.")+"</p>";
+ } else h+="<div class='prompt'>"+qtext(it)+"</div>";
+ h+=it.o.map((o,j)=>{let c="opt";if(picked===j)c+=" sel";if(locked){if(j===it.a)c+=" ok";else if(picked===j)c+=" no"}
+  return "<button class='"+c+"' data-o='"+j+"' "+(locked?"disabled":"")+"><span class='b'>"+L4[j]+"</span><span>"+esc(o)+"</span></button>"}).join("");
+ if(locked){h+="<div class='exp'><b>"+(picked===it.a?"Benar.":"Kurang tepat.")+"</b> Jawaban: "+L4[it.a]+". "+(it.e||"");
+  if(T[it.tag])h+="<br><button class='btn sm alt' style='margin-top:8px' data-topic='"+it.tag+"'>Lihat materi: "+esc(T[it.tag][1])+"</button>";h+="</div>"}
+ $("#qBody").innerHTML=h;
+ $("#qPrev").disabled=Q.i===a0;$("#qNext").disabled=Q.i===a1-1;
+ let dh="";for(let i=a0;i<a1;i++)dh+="<button data-j='"+i+"' class='"+(Q.ans[i]!==null?"a":"")+(i===Q.i?" cur":"")+"'>"+(i+1)+"</button>";$("#qDots").innerHTML=dh;
+ const fb=$("#qFinish");if(!fb.dataset.c)fb.textContent=Q.secs&&Q.cs<Q.secs.length-1?"Selesai section, lanjut ›":"Selesai & lihat skor";
+}
+function finish(){clearInterval(tick);if(window.AndroidTTS)try{AndroidTTS.stop()}catch(e){};if(SY)SY.cancel();const it=Q.items,secs={};let ok=0;
+ it.forEach((x,i)=>{const s=secs[x.sec]||(secs[x.sec]={ok:0,n:0});s.n++;const g=Q.ans[i]===x.a;if(g){s.ok++;ok++}if(Q.mode==="test"&&Q.ans[i]!==null)rec(x.tag,g)});
+ let h="<div class='card' style='text-align:center'><div class='small'>"+esc(Q.title)+"</div>";
+ if(Q.tag==="sim"||Q.tag==="mt"){const sc=(s,lo,hi)=>s?Math.round(lo+(hi-lo)*s.ok/s.n):lo;const sw=secs.Structure&&secs["Written Expression"]?{ok:secs.Structure.ok+secs["Written Expression"].ok,n:secs.Structure.n+secs["Written Expression"].n}:null;
+  const l=sc(secs.Listening,31,68),s=sc(sw,31,68),r=sc(secs.Reading,31,67),tot=Math.round((l+s+r)*10/3);
+  h+="<div class='score'>"+tot+"</div><div class='small'>Estimasi skor TOEFL ITP (310–677)</div><div class='row' style='justify-content:center;margin-top:12px'><span>Listening <b>"+l+"</b></span>·<span>Structure <b>"+s+"</b></span>·<span>Reading <b>"+r+"</b></span></div>";
+  if(Q.tag==="mt"){st.mts=st.mts||{};(st.mts[Q.title]=st.mts[Q.title]||[]).unshift({d:TODAY,s:tot,l,st:s,r});st.mts[Q.title]=st.mts[Q.title].slice(0,10)}
+  else{st.sims.unshift({d:TODAY,s:tot});st.sims=st.sims.slice(0,10)}}
+ else{h+="<div class='score'>"+ok+"/"+it.length+"</div><div class='small'>"+Math.round(ok/it.length*100)+"% benar</div>";
+  if(Q.tag==="daily")st.daily[TODAY]=Math.max(st.daily[TODAY]||0,ok)}
+ save();
+ h+="<div class='row' style='justify-content:center;margin-top:12px'>"+Object.entries(secs).map(([k,v])=>"<span class='small'>"+esc(k)+": "+v.ok+"/"+v.n+"</span>").join(" · ")+"</div></div>";
+ const wrongT={};it.forEach((x,i)=>{if(Q.ans[i]!==x.a&&T[x.tag])wrongT[x.tag]=(wrongT[x.tag]||0)+1});
+ const wt=Object.entries(wrongT).sort((a,b)=>b[1]-a[1]).slice(0,4);
+ if(wt.length)h+="<div class='card'><b>Topik yang perlu diulang</b><div class='row' style='margin-top:10px'>"+wt.map(([k,n])=>"<button class='btn sm alt' data-topic='"+k+"'>"+esc(T[k][1])+" ("+n+" salah)</button>").join("")+"</div></div>";
+ h+="<h3 class='h3'>Pembahasan</h3>"+it.map((x,i)=>{const g=Q.ans[i]===x.a;return "<div class='card'><div class='small'>"+(i+1)+". "+esc(x.sec)+(x.lab?" · "+esc(x.lab):"")+" · "+(g?"<span style='color:var(--ok)'>Benar</span>":"<span style='color:var(--bad)'>Salah</span>")+"</div><div style='font-weight:600;margin:6px 0'>"+qtext(x)+"</div><div class='small'>Jawaban Anda: "+(Q.ans[i]===null?"—":L4[Q.ans[i]]+". "+esc(x.o[Q.ans[i]]))+"<br>Kunci: <b>"+L4[x.a]+". "+esc(x.o[x.a])+"</b></div>"+(x.e?"<div class='exp' style='margin-bottom:0'><b>Pembahasan:</b> "+x.e+"</div>":"")+(x.tr&&(x.k==="la"||i===0||it[i-1].grp!==x.grp)?"<details class='wex'><summary>Transkrip audio</summary>"+x.tr.map(l=>"<p style='margin:4px 0'><b>"+(l[0]==="W"?"Woman":"Man")+":</b> "+esc(l[1])+"</p>").join("")+"</details>":"")+"</div>"}).join("");
+ h+="<div class='row'><button class='btn' data-v='home'>Kembali ke beranda</button><button class='btn alt' data-v='stats'>Lihat analisis</button></div>";
+ $("#rBody").innerHTML=h;show("result");refresh()}
+
+/* ===================== VIEWS ===================== */
+function show(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v||(v==="chap"&&b.dataset.v==="materi")));
+ const nb=document.querySelector("#nav button.on");if(nb)nb.scrollIntoView({block:"nearest",inline:"center"});
+ if(v==="flash")fcRender();if(v==="stats")renderStats();window.scrollTo(0,0)}
+const pct=a=>a==null?"—":Math.round(a*100)+"%";
+const barH=a=>"<div class='bar"+(a!=null&&a<.6?" lo":"")+"'><i style='width:"+(a==null?0:Math.round(a*100))+"%'></i></div>";
+const count=t=>D.S.filter(x=>x[4]===t).length+D.W.filter(x=>x[3]===t).length;
+const vKnown=w=>(st.lv[w]||0)>=2;
+
+function renderTopics(){$("#topicList").innerHTML=D.topics.map((t,i)=>{const a=acc(t[0]);
+ return "<details class='topic' id='tp-"+t[0]+"'><summary><span class='no'>"+(i+1)+"</span><span><b>"+esc(t[1])+"</b><br><span class='small'>"+count(t[0])+" soal · akurasi "+pct(a)+"</span></span><span class='mini'>"+barH(a)+"</span></summary><div class='in'><div class='pat'>"+esc(t[2])+"</div><p>"+t[3]+"</p><div class='ex'><div class='y'>✓ "+t[4]+"</div><div class='n2'>✗ "+t[5]+"</div></div>"+wex(t[0])+"<button class='btn sm' data-drill='"+t[0]+"' style='margin-top:12px'>Latihan topik ini ("+count(t[0])+" soal)</button></div></details>"}).join("")}
+function wex(id){const x=D.tex[id];if(!x)return "";
+ return "<div class='wex'><b>Contoh soal</b><div style='margin:6px 0'>"+x[0].replace("____","<b>________</b>")+"</div><div class='small'>"+x[1].map((o,j)=>"("+L4[j]+") "+esc(o)).join(" &nbsp; ")+"</div><details style='margin-top:8px'><summary>Lihat jawaban &amp; pembahasan</summary><p style='margin:6px 0 0'><b>Jawaban: ("+L4[x[2]]+")</b><br>"+x[3]+"</p></details></div>"}
+let chapIdx=0;
+function renderChap(i){chapIdx=i;const c=D.M[i];
+ const rel={m2:["listening","Latihan Listening"],m3:["grammar","Buka Materi Grammar"],m4:["reading","Latihan Reading"],m5:["parts","Buka Akar Kata"],m1:["mt","Kerjakan Model Test 1"],m6:["stats","Lihat analisis Anda"]}[c.id];
+ $("#chapBody").innerHTML="<div class='row small' style='margin-bottom:8px'><button class='btn sm alt' data-v='materi'>‹ Daftar bab</button><span>Bab "+(i+1)+" dari "+D.M.length+"</span></div><div class='sec-h'><h2>"+esc(c.t)+"</h2></div>"+
+  "<div class='seg' style='flex-wrap:nowrap'>"+c.s.map((s,j)=>"<button data-jump='cs"+j+"'>"+esc(s[0])+"</button>").join("")+"</div>"+
+  c.s.map((s,j)=>"<div class='card' id='cs"+j+"'><h3>"+esc(s[0])+"</h3><div>"+s[1]+"</div></div>").join("")+
+  "<div class='row' style='justify-content:space-between'>"+(i>0?"<button class='btn alt' data-chap='"+(i-1)+"'>‹ "+esc(D.M[i-1].t)+"</button>":"<span></span>")+(rel?"<button class='btn' data-v='"+rel[0]+"'>"+rel[1]+"</button>":"")+(i<D.M.length-1?"<button class='btn alt' data-chap='"+(i+1)+"'>"+esc(D.M[i+1].t)+" ›</button>":"")+"</div>";
+ show("chap")}
+function renderMT(){st.mts=st.mts||{};$("#mtList").innerHTML=D.MT.map((m,i)=>{const h=st.mts[m.title]||[];const n=m.LA.length+m.LB.length*4+m.LC.length*4+m.S.length+m.W.length+m.R.reduce((a,p)=>a+p.q.length,0);
+ return "<div class='card'><div class='sec-h' style='margin-bottom:8px'><h3 style='font-size:22px'>"+esc(m.title)+"</h3><span class='chip'>"+n+" soal</span></div><div class='small'>Listening "+(m.LA.length+m.LB.length*4+m.LC.length*4)+" · Structure "+m.S.length+" · Written Expression "+m.W.length+" · Reading "+m.R.length+" bacaan ("+m.R.map(p=>esc(p.t)).join(", ")+")</div>"+
+ (h.length?"<div style='margin:12px 0'>"+h.slice(0,5).map(x=>"<div class='hist'><span>"+x.d+" <span class='small'>L "+x.l+" · S "+x.st+" · R "+x.r+"</span></span><b>"+x.s+"</b></div>").join("")+"</div>":"<p class='small'>Belum pernah dikerjakan.</p>")+
+ "<div class='row'><button class='btn c' data-mt='"+i+"'>"+(h.length?"Ulangi tes":"Mulai tes")+"</button><button class='btn alt' data-mtp='"+i+"'>Mode latihan (pembahasan langsung)</button></div></div>"}).join("")+
+ "<div class='card small'>Model Test 2 dan seterusnya akan ditambahkan dengan format yang sama.</div>"}
+function openTopic(id){show("grammar");const d=$("#tp-"+id);if(d){d.open=true;d.scrollIntoView({block:"start"})}}
+
+let vth="today";
+function renderVocab(){const segs=[["today","Hari ini"],...Object.entries(D.vthemes)];
+ $("#vSeg").innerHTML=segs.map(s=>"<button data-th='"+s[0]+"' class='"+(vth===s[0]?"on":"")+"'>"+esc(s[1])+"</button>").join("");
+ const list=vth==="today"?todayWords():D.V.filter(v=>v.th===vth);
+ $("#vcount").textContent=(vth==="today"?"Hari ke-"+(DAYNO+1)+" · ":"")+list.length+" kata · "+D.V.filter(v=>vKnown(v.w)).length+"/"+D.V.length+" dikuasai";
+ $("#vlist").innerHTML=list.map(v=>"<div class='card' style='display:flex;gap:14px;align-items:flex-start'><button class='btn alt' data-say='"+esc(v.w)+"' aria-label='Dengar' style='padding:10px 12px'>🔊</button><div><b style='font-size:20px'>"+esc(v.w)+"</b> <span class='small'>("+v.p+")</span> "+(vKnown(v.w)?"<span class='chip'>✓ hafal</span>":"")+"<div>"+esc(v.m)+" · <i>syn.</i> "+esc(v.s)+"</div>"+(v.f?"<div class='small'>Word family: "+esc(v.f)+"</div>":"")+"<div class='small'>"+esc(v.e)+"</div></div></div>").join("")}
+
+function renderStatic(){
+ $("#chapList").innerHTML=D.M.map((c,i)=>"<button class='tile' data-chap='"+i+"'><span class='small'>Bab "+(i+1)+"</span><b>"+esc(c.t)+"</b><span class='small'>"+esc(c.d)+" · "+c.s.length+" subbab</span></button>").join("")+"<button class='tile' data-v='grammar'><span class='small'>Bab 7</span><b>25 topik grammar</b><span class='small'>Rumus, contoh benar/salah, contoh soal + pembahasan</span></button>";
+ $("#menu").innerHTML=[["materi","Materi","6 bab teori + strategi"],["mt","Model Test","Tes ITP penuh 140 soal"],["grammar","Materi Grammar","25 topik dengan rumus & contoh"],["listening","Listening","Part A, B, C + idiom"],["structure","Structure","30 soal melengkapi kalimat"],["written","Written Expression","45 soal mencari kesalahan"],["reading","Reading","4 bacaan + strategi"],["vocab","Vocab","150 kata dalam 7 tema"],["parts","Akar kata","42 prefix, root, suffix"],["flash","Flashcard","Vocab, idiom, akar kata"],["daily","Tes harian","15 soal adaptif"],["sim","Simulasi","93 soal bertimer"],["stats","Analisis","Lacak topik terlemah"]].map(x=>"<button class='tile' data-v='"+x[0]+"'><b>"+x[1]+"</b><span class='small'>"+x[2]+"</span></button>").join("");
+ $("#readList").innerHTML=D.R.map((r,i)=>"<button class='tile' data-run='R"+i+"'><b>Passage "+(i+1)+" · "+esc(r.t)+"</b><span class='small'>"+r.q.length+" soal</span></button>").join("");
+ $("#skillList").innerHTML=Object.values(D.rskills).map(s=>"<div class='card'><b>"+esc(s[0])+"</b><p style='margin:6px 0'>"+esc(s[1])+"</p><div class='small'>Bentuk soal: <i>"+esc(s[2])+"</i></div></div>").join("");
+ const ltip={detail:"Fakta yang disebut langsung: waktu, harga, tempat.",idiom:"Ungkapan yang artinya berbeda dari kata-katanya.",suggestion:"Why don't you…, Have you thought about…",assumption:"I thought…, You mean… → apa yang tadinya diyakini.",prediction:"Apa yang akan dilakukan pembicara berikutnya.",implication:"Makna tersirat, sering lewat kalimat bersyarat.",problem:"Kesulitan yang sedang dialami pembicara.",topic:"Apa yang sedang dibicarakan."};
+ $("#ltypeList").innerHTML=Object.entries(D.ltypes).map(([k,v])=>"<div><span class='chip'>"+esc(v)+"</span><div class='small' style='margin-top:4px'>"+esc(ltip[k])+"</div></div>").join("");
+ $("#idiomList").innerHTML=D.I.map(v=>"<div class='card' style='padding:14px 16px'><b>"+esc(v.w)+"</b> — "+esc(v.m)+"<div class='small'>"+esc(v.e)+"</div></div>").join("");
+ const tn={prefix:"Prefix (awalan)",root:"Root (akar)",suffix:"Suffix (akhiran)"};
+ $("#plist").innerHTML=Object.keys(tn).map(k=>"<h3 class='h3'>"+tn[k]+"</h3><div class='grid'>"+D.P.filter(p=>p.t===k).map(p=>"<div class='tile' style='min-height:0'><b>"+esc(p.w)+"</b><span>"+esc(p.m)+"</span><span class='small'>"+esc(p.e)+"</span></div>").join("")+"</div>").join("");
+}
+function refresh(){const mastered=D.V.filter(v=>vKnown(v.w)).length,sk=streak(),last=st.sims[0];
+ $("#streak").textContent="🔥 "+sk+" hari";
+ $("#stats").innerHTML=[["Streak tes harian",sk+" hari"],["Kata dikuasai",mastered+" / "+D.V.length],["Tes hari ini",st.daily[TODAY]!=null?st.daily[TODAY]+"/15":"Belum"],["Simulasi terakhir",last?last.s:"—"]].map(x=>"<div class='tile'><span class='small'>"+x[0]+"</span><span class='n'>"+esc(x[1])+"</span></div>").join("");
+ const wk=weakTopics(3),hasData=Object.keys(st.tg).length>0;
+ $("#reco").innerHTML="<div class='card'><ol style='margin:0;padding-left:20px;display:grid;gap:10px'>"+
+  "<li>Pelajari <b>10 kosakata hari ini</b>. <button class='btn sm alt' data-v='vocab'>Buka</button></li>"+
+  "<li>"+(hasData?"Ulangi topik terlemah: ":"Mulai dari topik dasar: ")+wk.map(t=>"<button class='btn sm alt' data-topic='"+t[0]+"' style='margin:2px'>"+esc(t[1])+"</button>").join("")+"</li>"+
+  "<li>"+(st.daily[TODAY]!=null?"Tes harian selesai ("+st.daily[TODAY]+"/15). ":"Kerjakan <b>tes harian</b>. ")+"<button class='btn sm"+(st.daily[TODAY]!=null?" alt":"")+"' data-v='daily'>"+(st.daily[TODAY]!=null?"Ulangi":"Mulai")+"</button></li>"+
+  "<li>Simulasi lengkap seminggu sekali untuk mengukur kemajuan. <button class='btn sm alt' data-v='sim'>Simulasi</button></li></ol></div>";
+ $("#dHist").innerHTML=Object.keys(st.daily).sort().reverse().slice(0,7).map(k=>"<div class='hist'><span>"+k+"</span><b>"+st.daily[k]+"/15</b></div>").join("")||"<p class='small'>Belum ada tes.</p>";
+ $("#simHist").innerHTML=st.sims.map(x=>"<div class='hist'><span>"+x.d+"</span><b>"+x.s+"</b></div>").join("")||"<p class='small'>Belum ada simulasi.</p>";
+ $("#ddate").textContent=TODAY;renderTopics();renderVocab();renderMT()}
+function renderStats(){
+ const row=(name,a,n,attr)=>"<div class='st-row'><span>"+(attr?"<button class='btn sm alt' "+attr+" style='text-align:left'>"+esc(name)+"</button>":esc(name))+(n?" <span class='small'>("+n+" jawaban)</span>":"")+"</span>"+barH(a)+"<b>"+pct(a)+"</b></div>";
+ $("#stG").innerHTML=D.topics.map(t=>({t,a:acc(t[0])})).sort((x,y)=>(x.a==null?2:x.a)-(y.a==null?2:y.a)).map(x=>row(x.t[1],x.a,(st.tg[x.t[0]]||{}).n,"data-topic='"+x.t[0]+"'")).join("");
+ $("#stL").innerHTML=Object.entries(D.ltypes).map(([k,v])=>row(v,acc("L:"+k),(st.tg["L:"+k]||{}).n)).join("");
+ $("#stR").innerHTML=Object.entries(D.rskills).map(([k,v])=>row(v[0],acc("R:"+k),(st.tg["R:"+k]||{}).n)).join("");}
+
+/* flashcards */
+let deck=[],fi=0,fmode="today";
+const card=(o,kind)=>({key:kind==="v"?o.w:kind+":"+o.w,say:o.w,f:"<div class='w'>"+esc(o.w)+"</div>"+(kind==="v"?"<div style='opacity:.8'>("+o.p+")</div>":kind==="p"?"<div style='opacity:.8'>"+o.t+"</div>":"<div style='opacity:.8'>idiom</div>"),
+ b:kind==="v"?"<div class='w' style='font-size:26px;color:var(--teal)'>"+esc(o.m)+"</div><div><i>Synonym:</i> <b>"+esc(o.s)+"</b></div>"+(o.f?"<div class='small'>"+esc(o.f)+"</div>":"")+"<div class='small' style='font-size:15px'>"+esc(o.e)+"</div>"
+ :"<div class='w' style='font-size:26px;color:var(--teal)'>"+esc(o.m)+"</div><div class='small' style='font-size:15px'>"+esc(o.e)+"</div>"});
+function buildDeck(){const lv=c=>st.lv[c.key]||0;
+ deck=fmode==="today"?todayWords().map(v=>card(v,"v")):fmode==="weak"?D.V.filter(w=>!vKnown(w.w)).map(v=>card(v,"v")):fmode==="all"?D.V.map(v=>card(v,"v")):fmode==="idiom"?D.I.map(v=>card(v,"i")):D.P.map(v=>card(v,"p"));
+ deck=shuffle(deck).sort((a,b)=>lv(a)-lv(b));fi=0}
+function fcRender(){if(!deck.length)buildDeck();const c=$("#fc");c.classList.remove("flip");
+ if(!deck.length){c.querySelector(".front").innerHTML="<div class='w' style='font-size:26px'>Semua kartu sudah hafal</div>";c.querySelector(".back").innerHTML="";$("#fcCount").textContent="";return}
+ const v=deck[fi%deck.length];c.querySelector(".front").innerHTML=v.f;c.querySelector(".back").innerHTML=v.b;
+ $("#fcCount").textContent="Kartu "+((fi%deck.length)+1)+" / "+deck.length}
+function fcMark(ok){if(!deck.length)return;const v=deck[fi%deck.length];st.lv[v.key]=ok?Math.min(5,(st.lv[v.key]||0)+1):0;save();
+ if(!ok)deck.splice(Math.min(deck.length,fi+4),0,v);fi++;if(fi>=deck.length){buildDeck();toast("Satu putaran selesai!")}fcRender();refresh()}
+
+/* ===================== EVENTS ===================== */
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.v){show(t.dataset.v);return}
+ if(t.dataset.topic){openTopic(t.dataset.topic);return}
+ if(t.dataset.chap!=null){renderChap(+t.dataset.chap);return}
+ if(t.dataset.jump){const el=document.getElementById(t.dataset.jump);if(el)el.scrollIntoView({block:"start"});return}
+ if(t.dataset.mt!=null||t.dataset.mtp!=null){const i=+(t.dataset.mt??t.dataset.mtp),m=D.MT[i],x=mtItems(m),test=t.dataset.mt!=null;
+  start(x.items,test?{mode:"test",title:m.title,tag:"mt",secs:x.secs}:{title:m.title+" (latihan)",secs:x.secs.map(s=>({...s,min:0}))});return}
+ if(t.dataset.say){speak([["N",t.dataset.say]]);return}
+ if(t.dataset.th){vth=t.dataset.th;renderVocab();return}
+ if(t.dataset.drill){const id=t.dataset.drill;start(shuffle([...itS(),...itW()].filter(x=>x.tag===id)),{title:"Topik: "+T[id][1]});return}
+ const run=t.dataset.run;
+ if(run){const m={LA:[itLA,"Listening Part A"],LB:[itLB,"Listening Part B"],LC:[itLC,"Listening Part C"],S:[itS,"Structure"],W:[itW,"Written Expression"],
+   IQ:[()=>itIdiom(shuffle(D.I).slice(0,15)),"Kuis idiom"],PQ:[()=>itPart(shuffle(D.P).slice(0,12)),"Kuis akar kata"],VQ:[()=>itVocab(vth==="today"?todayWords():shuffle(D.V.filter(v=>v.th===vth)).slice(0,15)),"Kuis sinonim"]};
+  if(run[0]==="R"&&run.length===2){const i=+run[1];start(itR(i),{title:"Reading · "+D.R[i].t})}else start(m[run][0](),{title:m[run][1]});return}
+ if(t.dataset.o!=null&&Q){if(Q.mode!=="test"&&Q.ans[Q.i]!==null)return;const it=Q.items[Q.i];Q.ans[Q.i]=+t.dataset.o;if(Q.mode!=="test"){rec(it.tag,Q.ans[Q.i]===it.a);save()}render();return}
+ if(t.dataset.j!=null){Q.i=+t.dataset.j;render();return}
+ if(t.dataset.play&&Q){const it=Q.items[Q.i],p=t.dataset.play;
+  if(p==="a"){Q.played["a"+Q.i]=1;speak(it.audio)}else if(p==="talk"){Q.played["g"+it.grp]=1;speak(it.talk)}else{Q.played["q"+Q.i]=1;speak(it.audio)}
+  if(Q.mode==="test")render();return}
+ if(t.hasAttribute("data-tr")){Q.trOpen[Q.i]=!Q.trOpen[Q.i];render();return}
+});
+$("#qPrev").onclick=()=>{if(Q.i>rng_()[0]){Q.i--;render()}};
+$("#qNext").onclick=()=>{if(Q.i<rng_()[1]-1){Q.i++;render()}};
+$("#qFinish").onclick=()=>{const b=$("#qFinish"),[a0,a1]=rng_(),left=Q.ans.slice(a0,a1).filter(a=>a===null).length;if(left&&!b.dataset.c){b.dataset.c=1;b.textContent=left+" soal belum dijawab — ketuk lagi untuk lanjut";return}delete b.dataset.c;nextSec()};
+$("#qQuit").onclick=()=>{clearInterval(tick);if(window.AndroidTTS)try{AndroidTTS.stop()}catch(e){};if(SY)SY.cancel();show("home")};
+$("#dStart").onclick=()=>{const r=rng("d"+TODAY);
+ const order=(arr,ti)=>shuffle(arr,r).sort((a,b)=>{const x=acc(a[ti]),y=acc(b[ti]);return (x==null?.5:x)-(y==null?.5:y)});
+ const sPick=order(D.S,4).slice(0,4).map(x=>D.S.indexOf(x)),wPick=order(D.W,3).slice(0,5).map(x=>D.W.indexOf(x));
+ const S_=itS(),W_=itW();
+ const items=[...itVocab(shuffle(D.V,r).slice(0,4),r),...itIdiom(shuffle(D.I,r).slice(0,1),r),...itPart(shuffle(D.P,r).slice(0,1),r),...sPick.map(i=>S_[i]),...wPick.map(i=>W_[i])];
+ start(items,{title:"Tes harian "+TODAY,tag:"daily",min:15})};
+$("#simStart").onclick=()=>{start([...itLA(),...itLB(),...itLC(),...shuffle(itS()).slice(0,15),...shuffle(itW()).slice(0,25),...itRall()],{mode:"test",title:"Simulasi TOEFL ITP",tag:"sim",min:75})};
+$("#vToFlash").onclick=()=>{fmode=vth==="today"?"today":"all";document.querySelectorAll("#fcSeg button").forEach(b=>b.classList.toggle("on",b.dataset.d===fmode));buildDeck();show("flash")};
+$("#fc").onclick=()=>$("#fc").classList.toggle("flip");
+$("#fcYes").onclick=()=>fcMark(true);$("#fcNo").onclick=()=>fcMark(false);
+$("#fcSay").onclick=()=>{if(deck.length)speak([["N",deck[fi%deck.length].say]])};
+$("#fcSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;fmode=b.dataset.d;document.querySelectorAll("#fcSeg button").forEach(x=>x.classList.toggle("on",x===b));buildDeck();fcRender()};
+$("#resetStats").onclick=()=>{const b=$("#resetStats");if(!b.dataset.c){b.dataset.c=1;b.textContent="Ketuk lagi untuk menghapus";return}st.tg={};save();delete b.dataset.c;b.textContent="Hapus data analisis";renderStats();refresh()};
+document.addEventListener("keydown",e=>{if(!Q||!$("#v-quiz").classList.contains("on"))return;if(e.key==="ArrowRight")$("#qNext").click();if(e.key==="ArrowLeft")$("#qPrev").click()});
+renderStatic();refresh();
+window.__back=()=>{const h=$("#v-home");if(h.classList.contains("on"))return false;if($("#v-quiz").classList.contains("on")){$("#qQuit").click();return true}show("home");return true};
+}
+</script>
+</body>
+</html>
